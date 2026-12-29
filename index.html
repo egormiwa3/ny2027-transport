@@ -3,69 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>НГ 2027 — Карта, маршруты и билеты: Варшава ⇄ Villa Morela</title>
+  <title>НГ 2027 · Куда приехать и откуда заберут (Варшава ⇄ Villa Morela)</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <style>
     :root {
-      --bg: #f5f7fa;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --surface-2: #eef1f6;
+      --surface-2: #f1f4f9;
       --text: #0f172a;
-      --muted: #5b6474;
-      --border: #e2e6ee;
-      --accent: #1d4ed8;
+      --muted: #64748b;
+      --border: #e2e8f0;
 
-      --bus: #047857;
-      --bus-bg: #ecfdf5;
-      --bus-border: #a7f3d0;
+      --emerald: #059669;
+      --teal: #0d9488;
+      --sky: #0284c7;
+      --indigo: #4f46e5;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --rose: #e11d48;
 
-      --train: #4338ca;
-      --train-bg: #eef2ff;
-      --train-border: #c7d2fe;
-
-      --car: #b45309;
-      --car-bg: #fffbeb;
-      --car-border: #fde68a;
-
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --warn: #c2410c;
-      --warn-bg: #fff7ed;
-      --bad: #b91c1c;
-      --bad-bg: #fef2f2;
-      --info: #1d4ed8;
-      --info-bg: #eff6ff;
-
-      --radius: 14px;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
     }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 22px 16px 72px;
     }
 
-    /* Hero */
+    /* HERO */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #173459 100%);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 360px at 90% -20%, rgba(16, 185, 129, 0.25), transparent 60%),
+        radial-gradient(700px 320px at 5% 110%, rgba(99, 102, 241, 0.28), transparent 60%),
+        linear-gradient(135deg, #0b1120 0%, #162038 55%, #111c33 100%);
       color: #f8fafc;
-      border-radius: 18px;
-      padding: 24px 26px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      border-radius: 22px;
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-lg);
     }
 
     .hero-top {
@@ -73,20 +66,38 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     .hero-sub {
       margin: 0;
       color: #cbd5e1;
-      font-size: 14px;
+      font-size: 14.5px;
+      max-width: 660px;
     }
 
     .hero-actions {
@@ -101,63 +112,102 @@
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
       font-size: 12.5px;
       font-weight: 650;
-      padding: 7px 12px;
-      border-radius: 10px;
-      transition: background 0.15s;
-    }
-
-    .hero-btn:hover { background: rgba(255, 255, 255, 0.24); }
-
-    .stamp {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 7px 11px;
-      border-radius: 10px;
-      font-size: 12px;
-      color: #cbd5e1;
-      white-space: nowrap;
-    }
-
-    .key-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .key-item {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 13px;
       border-radius: 11px;
-      padding: 10px 13px;
+      backdrop-filter: blur(8px);
+      transition: all 0.15s;
     }
 
-    .key-item .lbl {
+    .hero-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 13px;
+      padding: 11px 14px;
+    }
+
+    .stat-box .lbl {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       color: #94a3b8;
       margin-bottom: 3px;
     }
 
-    .key-item .val {
-      font-size: 14px;
-      font-weight: 650;
+    .stat-box .val {
+      font-size: 14.5px;
+      font-weight: 700;
       color: #ffffff;
     }
 
-    /* Section */
-    .section {
+    .stat-box .hint {
+      font-size: 11.5px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* INSIGHT BANNER */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .insight {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .insight-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .insight h3 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 750;
+    }
+
+    .insight p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* SECTION */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow);
     }
 
@@ -165,58 +215,171 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: 18.5px;
-      font-weight: 750;
-      letter-spacing: -0.01em;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .section-head .note {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
     }
 
-    /* Interactive Map Layout */
-    .map-grid {
+    /* PICKUP DECISION CARDS */
+    .hub-grid {
       display: grid;
-      grid-template-columns: 1fr 330px;
-      gap: 16px;
-      align-items: stretch;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
-    @media (max-width: 920px) {
-      .map-grid { grid-template-columns: 1fr; }
-    }
-
-    .map-shell {
+    .hub-card {
       position: relative;
-      border-radius: 13px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      min-height: 460px;
-      background: #e9eef5;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 15px 14px;
+      background: #fafbfd;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
-    #map {
-      width: 100%;
-      height: 100%;
-      min-height: 460px;
-      z-index: 1;
+    .hub-card:hover {
+      transform: translateY(-2px);
+      border-color: #94a3b8;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
     }
 
-    .map-view-bar {
+    .hub-card.selected {
+      border-color: #0f172a;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08), 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .hub-verdict {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .v-gold { background: #dcfce7; color: #166534; }
+    .v-teal { background: #ccfbf1; color: #115e59; }
+    .v-indigo { background: #e0e7ff; color: #3730a3; }
+    .v-sky { background: #e0f2fe; color: #075985; }
+    .v-slate { background: #f1f5f9; color: #475569; }
+
+    .hub-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hub-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .hub-best-trip {
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 600;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
+    .hub-best-trip span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pickup-box {
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .pickup-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .pickup-row .k { color: var(--muted); }
+    .pickup-row .v { font-weight: 750; text-align: right; }
+    .v-good { color: #047857; }
+    .v-mid { color: #b45309; }
+    .v-far { color: #be123c; }
+
+    .hub-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .btn-sm {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-dark:hover { background: #1d4ed8; }
+    .btn-ghost { background: #eef2f7; color: #0f172a; }
+    .btn-ghost:hover { background: #e2e8f0; }
+
+    /* MAP AREA */
+    .map-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-      align-items: center;
+      gap: 10px 16px;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
     }
 
     .btn-group {
@@ -228,7 +391,7 @@
 
     .group-label {
       font-size: 12px;
-      font-weight: 650;
+      font-weight: 700;
       color: var(--muted);
       margin-right: 3px;
     }
@@ -237,126 +400,150 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 6px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 650;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.14s;
     }
 
     .chip:hover { border-color: #94a3b8; }
-    .chip.active {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
+    .chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 650;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .map-sidebar {
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 940px) {
+      .map-layout { grid-template-columns: 1fr; }
+    }
+
+    .map-shell {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      min-height: 480px;
+      background: #e9eef5;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+    }
+
+    /* ACTIVE SELECTION PANEL */
+    .detail-panel {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      max-height: 460px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .route-card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      background: #fafbfc;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .route-card:hover {
-      border-color: #94a3b8;
-      background: #ffffff;
-    }
-
-    .route-card.selected {
-      border-color: #0f172a;
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-    }
-
-    .rc-top {
-      display: flex;
       justify-content: space-between;
+      gap: 14px;
+    }
+
+    .dp-badge {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 4px;
-    }
-
-    .rc-title {
-      font-weight: 750;
-      font-size: 13.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .rc-swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-
-    .rc-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .rc-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 650;
-    }
-
-    .rc-pill {
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .rc-links {
-      margin-top: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .mini-link {
-      text-decoration: none;
-      font-size: 11.5px;
-      font-weight: 650;
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: #0f172a;
-      color: #fff;
-    }
-
-    .mini-link:hover { background: #1d4ed8; }
-
-    .mini-link.gmaps {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 9px;
+      border-radius: 999px;
       background: #eff6ff;
       color: #1d4ed8;
-      border: 1px solid #bfdbfe;
+      margin-bottom: 8px;
     }
 
-    .mini-link.gmaps:hover { background: #dbeafe; }
+    .dp-title {
+      margin: 0 0 6px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dp-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .dp-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .dp-metric {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+    }
+
+    .dp-metric .ml { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .dp-metric .mv { font-size: 13.5px; font-weight: 800; }
+
+    .dp-prose {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    .dp-prose strong { color: #0f172a; }
+
+    .dp-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .copy-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .copy-btn:hover { background: #f1f5f9; border-color: #94a3b8; }
+    .copy-btn.copied { background: #dcfce7; border-color: #86efac; color: #166534; }
 
     .map-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 12px;
       color: var(--muted);
       align-items: center;
@@ -364,22 +551,54 @@
 
     .line-sample {
       display: inline-block;
-      width: 20px;
-      height: 3px;
+      width: 22px;
+      height: 3.5px;
       vertical-align: middle;
       margin-right: 5px;
       border-radius: 2px;
     }
 
     .line-sample.dashed {
-      background: repeating-linear-gradient(90deg, #dc2626 0, #dc2626 5px, transparent 5px, transparent 9px);
+      background: repeating-linear-gradient(90deg, #e11d48 0, #e11d48 5px, transparent 5px, transparent 9px);
     }
 
-    /* Controls */
+    .line-sample.car-vil {
+      background: repeating-linear-gradient(90deg, #9333ea 0, #9333ea 8px, transparent 8px, transparent 12px);
+    }
+
+    .line-sample.car-waw {
+      background: repeating-linear-gradient(90deg, #d97706 0, #d97706 8px, transparent 8px, transparent 12px);
+    }
+
+    /* TIMELINE */
+    .timeline-box { overflow-x: auto; padding-bottom: 4px; }
+    .timeline { min-width: 740px; position: relative; padding-top: 26px; }
+    .tl-axis { display: grid; grid-template-columns: 205px 1fr; margin-bottom: 8px; }
+    .tl-hours { position: relative; height: 22px; border-bottom: 1px solid var(--border); }
+    .tl-hour { position: absolute; top: 0; transform: translateX(-50%); font-size: 11px; font-weight: 650; color: var(--muted); }
+    .tl-row { display: grid; grid-template-columns: 205px 1fr; align-items: center; padding: 6px 4px; border-bottom: 1px dashed #edf0f5; cursor: pointer; border-radius: 8px; }
+    .tl-row:hover { background: #f8fafc; }
+    .tl-row.active-row { background: #eff6ff; }
+    .tl-label { padding-right: 10px; font-size: 12.5px; font-weight: 650; display: flex; align-items: center; gap: 6px; }
+    .tl-track { position: relative; height: 30px; background: #f8fafc; border-radius: 8px; border: 1px solid #e9eef5; }
+    .tl-checkin-line { position: absolute; top: -28px; bottom: -8px; width: 2px; background: #e11d48; z-index: 3; pointer-events: none; }
+    .tl-checkin-badge { position: absolute; top: -24px; transform: translateX(-50%); background: #e11d48; color: #fff; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; z-index: 4; }
+    .tl-bar { position: absolute; top: 4px; height: 20px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; padding: 0 7px; font-size: 11px; font-weight: 750; color: #fff; white-space: nowrap; overflow: hidden; z-index: 2; }
+    .tl-bar.bus { background: var(--emerald); }
+    .tl-bar.train { background: var(--indigo); }
+    .tl-bar.car { background: var(--amber); }
+    .tl-bar.disabled { background: #cbd5e1; color: #475569; text-decoration: line-through; }
+    .tl-lastmile {
+      position: absolute; top: 6px; height: 16px; border-radius: 0 5px 5px 0;
+      background: repeating-linear-gradient(45deg, rgba(225, 29, 72, 0.3), rgba(225, 29, 72, 0.3) 4px, rgba(225, 29, 72, 0.08) 4px, rgba(225, 29, 72, 0.08) 8px);
+      border: 1px solid rgba(225, 29, 72, 0.38); border-left: none; z-index: 1;
+    }
+
+    /* CONTROLS & TABLES */
     .controls {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 15px;
       padding: 13px 16px;
       margin-bottom: 18px;
       display: flex;
@@ -387,310 +606,50 @@
       gap: 10px 18px;
       align-items: center;
       justify-content: space-between;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
-    .toggle-wrap {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    /* Timeline */
-    .timeline-box {
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .timeline {
-      min-width: 720px;
-      position: relative;
-      padding-top: 26px;
-    }
-
-    .tl-axis {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      margin-bottom: 8px;
-    }
-
-    .tl-hours {
-      position: relative;
-      height: 22px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tl-hour {
-      position: absolute;
-      top: 0;
-      transform: translateX(-50%);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .tl-row {
-      display: grid;
-      grid-template-columns: 185px 1fr;
-      align-items: center;
-      padding: 6px 0;
-      border-bottom: 1px dashed #edf0f5;
-      cursor: pointer;
-      border-radius: 6px;
-    }
-
-    .tl-row:hover { background: #f8fafc; }
-    .tl-row:last-child { border-bottom: none; }
-
-    .tl-label {
-      padding-right: 10px;
-      font-size: 12.5px;
-      font-weight: 650;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .tl-track {
-      position: relative;
-      height: 30px;
-      background: #f8fafc;
-      border-radius: 7px;
-      border: 1px solid #edf0f5;
-    }
-
-    .tl-checkin-line {
-      position: absolute;
-      top: -28px;
-      bottom: -8px;
-      width: 2px;
-      background: #dc2626;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .tl-checkin-badge {
-      position: absolute;
-      top: -24px;
-      transform: translateX(-50%);
-      background: #dc2626;
-      color: #fff;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      z-index: 4;
-    }
-
-    .tl-bar {
-      position: absolute;
-      top: 4px;
-      height: 20px;
-      border-radius: 5px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7px;
-      font-size: 11px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      z-index: 2;
-    }
-
-    .tl-bar.bus { background: var(--bus); color: #fff; }
-    .tl-bar.train { background: var(--train); color: #fff; }
-    .tl-bar.car { background: var(--car); color: #fff; }
-    .tl-bar.disabled {
-      background: #cbd5e1;
-      color: #475569;
-      text-decoration: line-through;
-      opacity: 0.75;
-    }
-
-    .tl-lastmile {
-      position: absolute;
-      top: 6px;
-      height: 16px;
-      border-radius: 0 4px 4px 0;
-      background: repeating-linear-gradient(
-        45deg,
-        rgba(220, 38, 38, 0.28),
-        rgba(220, 38, 38, 0.28) 4px,
-        rgba(220, 38, 38, 0.08) 4px,
-        rgba(220, 38, 38, 0.08) 8px
-      );
-      border: 1px solid rgba(220, 38, 38, 0.35);
-      border-left: none;
-      z-index: 1;
-    }
-
-    /* Tables */
     .table-wrap { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 860px;
-      font-size: 13.5px;
-    }
-
-    thead th {
-      text-align: left;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      padding: 10px 9px;
-      border-bottom: 2px solid var(--border);
-      background: #fafbfc;
-    }
-
-    tbody td {
-      padding: 11px 9px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
+    table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 13.5px; }
+    thead th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 10px 9px; border-bottom: 2px solid var(--border); background: #fafbfd; }
+    tbody td { padding: 12px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tbody tr { cursor: pointer; transition: background 0.12s; }
     tbody tr:hover { background: #f8fafc; }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr.row-disabled { opacity: 0.56; background: #fafafa; }
-    tbody tr.row-highlight { background: #f7fffb; }
-    tbody tr.row-selected { outline: 2px solid #0f172a; outline-offset: -2px; background: #eff6ff !important; }
+    tbody tr.row-disabled { opacity: 0.54; background: #fafafa; }
+    tbody tr.row-highlight { background: #f6fffb; }
+    tbody tr.row-selected { background: #eff6ff !important; }
 
-    .type-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-
-    .type-badge.bus { background: var(--bus-bg); color: var(--bus); border-color: var(--bus-border); }
-    .type-badge.train { background: var(--train-bg); color: var(--train); border-color: var(--train-border); }
-    .type-badge.car { background: var(--car-bg); color: var(--car); border-color: var(--car-border); }
-
-    .carrier {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .time-main {
-      font-size: 15px;
-      font-weight: 750;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .time-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .route-place { font-weight: 700; }
+    .type-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .type-badge.bus { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .type-badge.train { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .type-badge.car { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .carrier { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .time-main { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .time-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .route-place { font-weight: 750; }
     .route-station { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .price { font-weight: 750; font-size: 14.5px; white-space: nowrap; }
+    .price { font-weight: 800; font-size: 14.5px; white-space: nowrap; }
 
-    .status-pill {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .status-pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .status-pill.ok { background: #f0fdf4; color: #15803d; }
+    .status-pill.warn { background: #fff7ed; color: #c2410c; }
+    .status-pill.bad { background: #fef2f2; color: #b91c1c; }
+    .status-pill.info { background: #eff6ff; color: #1d4ed8; }
+    .star-note { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; color: #0f766e; background: #f0fdfa; border: 1px solid #99f6e4; padding: 2px 6px; border-radius: 6px; }
 
-    .status-pill.ok { background: var(--ok-bg); color: var(--ok); }
-    .status-pill.warn { background: var(--warn-bg); color: var(--warn); }
-    .status-pill.bad { background: var(--bad-bg); color: var(--bad); }
-    .status-pill.info { background: var(--info-bg); color: var(--info); }
-
-    .star-note {
-      display: inline-block;
-      margin-top: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #0f766e;
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .actions-col {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .buy-link {
-      display: inline-block;
-      text-decoration: none;
-      text-align: center;
-      background: #0f172a;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 650;
-      padding: 5px 9px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
+    .actions-col { display: flex; flex-direction: column; gap: 5px; }
+    .buy-link { display: inline-block; text-decoration: none; text-align: center; background: #0f172a; color: #fff; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 8px; white-space: nowrap; }
     .buy-link:hover { background: #1d4ed8; }
-    .buy-link.secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .buy-link.map-btn {
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-    }
-
-    /* Tips */
-    .tips {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .tip {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-    }
-
-    .tip strong { display: block; margin-bottom: 3px; color: #92400e; }
-
-    .hidden { display: none !important; }
+    .buy-link.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .buy-link.map-btn { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
 
     .custom-pin {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 12px;
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-      border: 2px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 999px; font-weight: 800; font-size: 12px; color: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.32); border: 2.5px solid #fff;
     }
+
+    .hidden { display: none !important; }
 
     footer {
       text-align: center;
@@ -706,71 +665,114 @@
     <header class="hero">
       <div class="hero-top">
         <div>
-          <h1>НГ 2027 · Карта маршрутов и билеты: Варшава ⇄ Villa Morela</h1>
-          <p class="hero-sub">Точка назначения: <strong>Stare Sady 14B, 11-730 Mikołajki</strong> (берег озера Tałty, Мазуры)</p>
+          <div class="eyebrow">● LIVE 29.12.2026 · gigabus + flixbus + bilkom</div>
+          <h1>Куда лучше приехать и откуда вас заберут</h1>
+          <p class="hero-sub">Сравнение всех 5 точек вокруг <strong>Villa Morela (Stare Sady 14B, 11-730 Mikołajki)</strong>: ваши рейсы из Варшавы + сколько реально ехать водителям с трассы или от дома.</p>
         </div>
         <div class="hero-actions">
-          <a class="hero-btn" href="https://www.google.com/maps/search/?api=1&query=53.8487,21.5380" target="_blank" rel="noopener noreferrer">📍 Дом в Google Maps</a>
-          <a class="hero-btn" href="https://www.google.com/maps/dir/Warszawa/Stare+Sady+14B,+11-730+Miko%C5%82ajki" target="_blank" rel="noopener noreferrer">🚗 Маршрут на авто</a>
-          <div class="stamp">LIVE 29.12.2026 21:46 CET</div>
+          <a class="hero-btn" href="https://www.google.com/maps/search/?api=1&query=53.8487,21.5380" target="_blank" rel="noopener noreferrer">📍 Дом на карте</a>
+          <a class="hero-btn" href="https://www.google.com/maps/dir/Warszawa/Stare+Sady+14B,+11-730+Miko%C5%82ajki" target="_blank" rel="noopener noreferrer">🚗 Из Варшавы</a>
+          <a class="hero-btn" href="https://www.google.com/maps/dir/Vilnius/Stare+Sady+14B,+11-730+Miko%C5%82ajki" target="_blank" rel="noopener noreferrer">🚗 Из Вильнюса</a>
         </div>
       </div>
 
-      <div class="key-strip">
-        <div class="key-item">
-          <div class="lbl">Туда</div>
-          <div class="val">Чт, 31 декабря 2026</div>
-        </div>
-        <div class="key-item">
+      <div class="hero-stats">
+        <div class="stat-box">
           <div class="lbl">Заезд в Villa Morela</div>
-          <div class="val">17:00 – 20:00</div>
+          <div class="val">Чт, 31 дек · 17:00 – 20:00</div>
+          <div class="hint">Выезд: Сб, 2 янв до 11:00</div>
         </div>
-        <div class="key-item">
-          <div class="lbl">Обратно</div>
-          <div class="val">Сб, 2 января 2027 (выезд до 11:00)</div>
+        <div class="stat-box">
+          <div class="lbl">По пути из Вильнюса</div>
+          <div class="val">Orzysz (+1 мин!) · Mikołajki</div>
+          <div class="hint">Трасса из Вильнюса идёт прямо через Orzysz</div>
         </div>
-        <div class="key-item">
-          <div class="lbl">На авто до двери</div>
-          <div class="val">253,5 км · ~3 ч 32 мин (+зимний запас)</div>
+        <div class="stat-box">
+          <div class="lbl">По пути из Варшавы</div>
+          <div class="val">Ruciane-Nida (+6 м) · Mikołajki (+3 м)</div>
+          <div class="hint">Автобус/поезд стыкуются прямо на трассе</div>
+        </div>
+        <div class="stat-box">
+          <div class="lbl">Без напряга водителей</div>
+          <div class="val">Mikołajki (6,9 км · такси 30–50 zł)</div>
+          <div class="hint">Или забрать из дома всего за 20 мин туда-обратно</div>
         </div>
       </div>
     </header>
 
-    <!-- INTERACTIVE MAP SECTION -->
+    <!-- KEY GEO INSIGHTS -->
+    <section class="insight-grid">
+      <div class="insight">
+        <div class="insight-ico" style="background:#ccfbf1;">🎯</div>
+        <div>
+          <h3>Orzysz (GigaBus 13:00 → 16:20) — идеально под машину из Вильнюса</h3>
+          <p>Если забирать из самого дома, до Orzysz 41 км в одну сторону (объезд озера). <strong>Но машина из Вильнюса едет прямо через Orzysz (крюк +0,4 км / +1 мин!)</strong> — при синхронизации на ~16:20 забрать вас вообще по дороге.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-ico" style="background:#e0e7ff;">🚆</div>
+        <div>
+          <h3>Ruciane-Nida (поезд 11:54 → 15:26) — идеально под машину из Варшавы</h3>
+          <p>Самый быстрый поезд 31.12 (3 ч 32 м), и <strong>машина из Варшавы проезжает мимо Ruciane-Nida (крюк +2,6 км / +6 мин!)</strong>. В 15:26 подхватывают на трассе — и к ~16:10 вы вместе у дома.</p>
+        </div>
+      </div>
+      <div class="insight">
+        <div class="insight-ico" style="background:#dcfce7;">🚕</div>
+        <div>
+          <h3>Mikołajki (автобус 07:00 → 11:45) — ближе всех к дому</h3>
+          <p>Всего <strong>6,9 км (10–15 мин)</strong> до Villa Morela — можно доехать на местном такси за 30–50 PLN и вообще никого не дёргать. Единственный минус — ранний выезд и приезд за 5 часов до заезда.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUB DECISION CARDS -->
     <section class="section">
       <div class="section-head">
-        <h2>🗺️ Интерактивная карта маршрутов и последней мили</h2>
-        <span class="note">Кликни по маршруту справа или по строке в таблице ниже — подсветится трасса + отрезок до самого дома</span>
+        <h2>1. Выбери точку приезда — сравни удобство для вас и для водителя</h2>
+        <span class="note">Кликни по любой карточке, чтобы увидеть на карте трассу + маршрут забора</span>
+      </div>
+      <div class="hub-grid" id="hub-grid"></div>
+    </section>
+
+    <!-- INTERACTIVE MAP -->
+    <section class="section" id="sec-map">
+      <div class="section-head">
+        <h2>2. Карта: трассы машин (Варшава / Вильнюс) + ваши маршруты и забор</h2>
+        <span class="note">Включены трассы обеих машин — сразу видно, какая станция лежит прямо по пути</span>
       </div>
 
-      <div class="map-view-bar">
+      <div class="map-toolbar">
         <div class="btn-group" id="map-zoom-btns">
-          <span class="group-label">Вид карты:</span>
-          <button class="chip active" data-zoom="all">Вся трасса (Варшава → Мазуры)</button>
-          <button class="chip" data-zoom="mazury">🔍 Крупно: Мазуры и последняя миля</button>
-          <button class="chip" data-zoom="reset">Показать все маршруты</button>
+          <span class="group-label">Масштаб:</span>
+          <button class="chip active" data-zoom="mazury">🔍 Крупно: Мазуры и точки забора</button>
+          <button class="chip" data-zoom="all">Вся карта (Варшава + Вильнюс)</button>
+          <button class="chip" data-zoom="reset">Сбросить выбор</button>
+        </div>
+
+        <div class="btn-group">
+          <label class="toggle-pill"><input type="checkbox" id="show-vilnius" checked /> 🟣 Трасса из Вильнюса</label>
+          <label class="toggle-pill"><input type="checkbox" id="show-warsaw-car" checked /> 🟠 Трасса авто из Варшавы</label>
         </div>
       </div>
 
-      <div class="map-grid">
+      <div class="map-layout">
         <div class="map-shell">
           <div id="map"></div>
         </div>
-        <div class="map-sidebar" id="route-cards"></div>
+        <aside class="detail-panel" id="detail-panel"></aside>
       </div>
 
       <div class="map-legend">
-        <span><span class="line-sample" style="background:#059669"></span>Автобус: Mikołajki</span>
-        <span><span class="line-sample" style="background:#0d9488"></span>Автобус: Orzysz (GigaBus)</span>
-        <span><span class="line-sample" style="background:#0284c7"></span>Автобус: Mrągowo</span>
-        <span><span class="line-sample" style="background:#4f46e5"></span>Поезд PKP: Ruciane-Nida / Giżycko</span>
-        <span><span class="line-sample" style="background:#d97706"></span>Авто напрямую</span>
-        <span><span class="line-sample dashed"></span>Последняя миля до Villa Morela (такси / заберут)</span>
+        <span><span class="line-sample car-vil"></span>Машина из Вильнюса (через Orzysz +1 мин!)</span>
+        <span><span class="line-sample car-waw"></span>Машина из Варшавы (через Ruciane-Nida +6 мин и Mikołajki +3 мин!)</span>
+        <span><span class="line-sample" style="background:#059669"></span>Автобус</span>
+        <span><span class="line-sample" style="background:#4f46e5"></span>Поезд PKP</span>
+        <span><span class="line-sample dashed"></span>Забор до Villa Morela (последняя миля)</span>
       </div>
     </section>
 
     <!-- FILTERS -->
-    <section class="controls" aria-label="Фильтры">
+    <section class="controls" aria-label="Фильтры расписания">
       <div class="btn-group" id="dir-filters">
         <span class="group-label">Направление:</span>
         <button class="chip active" data-dir="all">Все</button>
@@ -786,17 +788,17 @@
         <button class="chip" data-type="car">🚗 Авто / BlaBlaCar</button>
       </div>
 
-      <label class="toggle-wrap">
+      <label class="toggle-pill">
         <input type="checkbox" id="hide-unavail" />
-        Скрыть распроданные / отменённые
+        Скрыть распроданные
       </label>
     </section>
 
     <!-- TIMELINE -->
     <section class="section" id="sec-timeline">
       <div class="section-head">
-        <h2>⏱️ Шкала времени · Туда 31 декабря (06:00 – 22:00)</h2>
-        <span class="note">Красная штриховка справа — реальная дорога от остановки до дома по OSRM. Клик по полоске подсветит маршрут на карте.</span>
+        <h2>3. Во сколько вы реально окажетесь у дома (31 декабря, 06:00 – 22:00)</h2>
+        <span class="note">Цветная полоса = автобус/поезд · красная штриховка справа = время забора до дома · красная линия = чекин 17:00</span>
       </div>
       <div class="timeline-box">
         <div class="timeline" id="timeline-out"></div>
@@ -807,7 +809,7 @@
     <section class="section" id="sec-out">
       <div class="section-head">
         <h2>Туда: Варшава → Мазуры (Чт, 31 декабря 2026)</h2>
-        <span class="note">Клик по строке показывает маршрут на карте выше</span>
+        <span class="note">Клик по строке подсвечивает точку и маршрут на карте</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -817,9 +819,9 @@
               <th>Время</th>
               <th>В пути</th>
               <th>Откуда → Куда</th>
-              <th>До дома (по дорогам)</th>
+              <th>Забор до дома</th>
               <th>Цена</th>
-              <th>Наличие</th>
+              <th>Наличие (live)</th>
               <th>Ссылки</th>
             </tr>
           </thead>
@@ -832,7 +834,7 @@
     <section class="section" id="sec-back">
       <div class="section-head">
         <h2>Обратно: Мазуры → Варшава (Сб, 2 января 2027)</h2>
-        <span class="note">Выезд из дома до 11:00 — лучшие рейсы в 13:00–15:00</span>
+        <span class="note">Выезд из дома до 11:00 — удобнее всего рейсы в 12:30–15:00</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -844,7 +846,7 @@
               <th>Откуда → Куда</th>
               <th>От дома до остановки</th>
               <th>Цена</th>
-              <th>Наличие</th>
+              <th>Наличие (live)</th>
               <th>Ссылки</th>
             </tr>
           </thead>
@@ -853,137 +855,144 @@
       </div>
     </section>
 
-    <!-- TIPS -->
-    <section class="section">
-      <div class="section-head">
-        <h2>⚠️ Важные детали по логистике</h2>
-      </div>
-      <div class="tips">
-        <div class="tip">
-          <strong>Озеро режет дорогу: почему расстояния такие</strong>
-          Villa Morela стоит на западном берегу озера Tałty. От <b>Mikołajki</b> всего <b>6,9 км (~10–15 мин)</b>. От <b>Mrągowo</b> — <b>25,4 км (~25–35 мин)</b>. От <b>Orzysz</b> (GigaBus) из-за объезда озёр — <b>41,1 км (~40–50 мин)</b>, поэтому обязательно согласуй с ребятами на машине в чате, заберут ли оттуда!
-        </div>
-        <div class="tip">
-          <strong>Uber / Bolt на Мазурах почти нет</strong>
-          Для последней мили от остановки до Stare Sady 14B нужно либо чтобы забрали ребята, либо вызывать локальное такси по телефону (Mikołajki ~30–50 PLN, Mrągowo ~85–110 PLN; на вечер 31.12 звонить заранее).
-        </div>
-        <div class="tip">
-          <strong>Где проверить билеты прямо сейчас</strong>
-          Рейсы FlixBus (Mikołajki / Mrągowo) выполняет <b>PKS Polonus</b> — на <code>pkspolonus.pl</code> бывает чуть дешевле. Плюс 31.12 проверяй <code>blablacar.pl</code> (часто едут прямо в Mikołajki / Mrągowo).
-        </div>
-      </div>
-    </section>
-
     <footer>
-      Все рейсы, цены и места проверены ВЖИВУЮ 29.12.2026 в 21:46 CET через gigabus.pl, flixbus.pl и bilkom.pl (PKP) · Геометрия дорог по OSRM.
+      Все рейсы и остатки мест проверены вживую 29.12.2026 в 21:46 CET через gigabus.pl, flixbus.pl и bilkom.pl · Километраж и крюки рассчитаны по реальным дорогам (OSRM).
     </footer>
   </div>
 
   <script>
-    const GEO = {"places":{"villa":[53.8487,21.538],"waw_zach":[52.2199,20.9647],"waw_cent":[52.2289,21.0033],"waw_wsch":[52.2516,21.0518],"mikolajki":[53.8027,21.5718],"mragowo":[53.8648,21.3046],"orzysz":[53.8104,21.9465],"ruciane":[53.6425,21.5478],"gizycko":[54.0347,21.7664],"olsztyn":[53.7866,20.4991],"kolno":[53.4106,21.9347],"pisz":[53.6275,21.8122],"ostroleka":[53.0842,21.5754]},"routes":{"car_direct":{"km":253.5,"min":212,"pts":[[52.2286,21.0035],[52.2738,20.9682],[52.3256,21.1524],[52.4342,21.2304],[52.4713,21.3258],[52.5586,21.4652],[52.5839,21.4977],[52.6244,21.5039],[52.7845,21.8591],[52.8158,21.881],[52.8227,21.9164],[52.8514,21.8714],[52.8871,21.8668],[52.9999,21.9121],[53.0824,22.0142],[53.1179,22.0208],[53.185,21.9787],[53.2489,22.1081],[53.3031,22.0289],[53.4049,21.9364],[53.4249,21.8885],[53.6291,21.8127],[53.6419,21.7399],[53.6439,21.578],[53.6885,21.4964],[53.7598,21.4999],[53.7978,21.5636],[53.8486,21.5382]]},"bus_orzysz":{"km":225.6,"min":179,"pts":[[52.2521,21.0508],[52.3072,21.0921],[52.3272,21.1545],[52.4347,21.231],[52.4977,21.3748],[52.5803,21.4945],[52.6244,21.5039],[52.7845,21.8591],[52.8158,21.881],[52.8235,21.9171],[52.8511,21.8717],[52.8871,21.8668],[52.9999,21.9121],[53.0824,22.0142],[53.1179,22.0208],[53.185,21.9787],[53.249,22.1081],[53.3031,22.0289],[53.4101,21.9355],[53.4254,21.8882],[53.6275,21.8125],[53.6381,21.7916],[53.6716,21.7954],[53.7428,21.8519],[53.7625,21.9004],[53.8104,21.9466]]},"lm_orzysz":{"km":41.1,"min":50,"pts":[[53.8104,21.9466],[53.8019,21.9102],[53.7997,21.8921],[53.8005,21.8776],[53.8079,21.8531],[53.8196,21.8371],[53.8205,21.8239],[53.8256,21.8082],[53.8253,21.795],[53.8492,21.7863],[53.8601,21.7679],[53.8603,21.76],[53.864,21.7528],[53.8679,21.7342],[53.8647,21.7137],[53.8574,21.6951],[53.8645,21.6607],[53.865,21.6513],[53.86,21.644],[53.8526,21.6383],[53.8506,21.6332],[53.8524,21.63],[53.8524,21.6152],[53.8434,21.6112],[53.8227,21.5927],[53.81,21.5848],[53.8054,21.5773],[53.8011,21.5643],[53.8031,21.5587],[53.8029,21.5515],[53.8118,21.5504],[53.8275,21.5431],[53.842,21.5461],[53.8486,21.5382]]},"bus_mikolajki":{"km":239.4,"min":233,"pts":[[52.2194,20.9662],[52.2567,20.9485],[52.2709,20.9634],[52.3256,21.1524],[52.4345,21.2307],[52.4994,21.3777],[52.5812,21.4956],[52.6232,21.5022],[52.6664,21.5983],[52.7479,21.6034],[52.7724,21.5481],[52.8088,21.5685],[52.9034,21.5628],[52.9747,21.6005],[53.0844,21.5754],[53.0944,21.5449],[53.1882,21.4536],[53.237,21.4671],[53.2842,21.3875],[53.3483,21.3805],[53.3853,21.3394],[53.44,21.3713],[53.4835,21.3583],[53.5193,21.3777],[53.6337,21.3305],[53.6535,21.3393],[53.6423,21.548],[53.6472,21.5672],[53.6908,21.4951],[53.7545,21.497],[53.803,21.5712]]},"lm_mikolajki":{"km":6.9,"min":15,"pts":[[53.803,21.5712],[53.8014,21.5675],[53.8011,21.5646],[53.8031,21.5586],[53.8029,21.5515],[53.8053,21.5507],[53.8118,21.5504],[53.8191,21.5464],[53.8232,21.5447],[53.8249,21.5446],[53.8275,21.5431],[53.8318,21.5432],[53.8362,21.546],[53.842,21.5461],[53.845,21.5441],[53.8473,21.5407],[53.849,21.5391],[53.8486,21.5382]]},"bus_mragowo":{"km":277.9,"min":202,"pts":[[52.2194,20.9662],[52.2569,20.9486],[52.2844,20.9888],[52.3506,20.8571],[52.3894,20.7271],[52.4394,20.6432],[52.4536,20.5841],[52.5765,20.4805],[52.6121,20.3904],[52.6751,20.3709],[52.7953,20.2716],[52.8281,20.2617],[52.8606,20.2875],[52.8951,20.2643],[52.9862,20.3438],[53.0163,20.3382],[53.0678,20.3697],[53.0931,20.4101],[53.1445,20.4275],[53.2299,20.4193],[53.3263,20.4399],[53.3461,20.396],[53.406,20.3409],[53.4907,20.3188],[53.5835,20.2533],[53.6548,20.3925],[53.7148,20.4292],[53.7029,20.46],[53.7074,20.5078],[53.7755,20.558],[53.8364,20.69],[53.8422,20.7397],[53.8253,20.8606],[53.8495,20.9668],[53.8304,21.0646],[53.8452,21.1398],[53.8423,21.2288],[53.8648,21.3046]]},"lm_mragowo":{"km":25.4,"min":37,"pts":[[53.8648,21.3046],[53.8546,21.3065],[53.8482,21.3054],[53.8412,21.309],[53.8419,21.3136],[53.8415,21.3205],[53.8376,21.3271],[53.8353,21.3291],[53.8327,21.3353],[53.8278,21.3549],[53.8285,21.3657],[53.832,21.3723],[53.8314,21.3802],[53.8287,21.388],[53.8292,21.3919],[53.8283,21.3999],[53.829,21.4031],[53.8288,21.4141],[53.824,21.429],[53.8249,21.4463],[53.8271,21.4476],[53.8279,21.4496],[53.8185,21.4638],[53.8107,21.4717],[53.8101,21.4751],[53.8117,21.4805],[53.8118,21.4871],[53.8095,21.4987],[53.8083,21.4997],[53.8053,21.4974],[53.8029,21.4973],[53.8025,21.507],[53.8078,21.5187],[53.8129,21.5224],[53.818,21.5242],[53.8211,21.5223],[53.8316,21.5217],[53.8365,21.5259],[53.8411,21.5269],[53.8498,21.5374],[53.849,21.5391],[53.8486,21.5382]]},"train_ruciane":{"km":310.8,"min":254,"pts":[[52.2286,21.0035],[52.2419,20.9938],[52.2475,21.0198],[52.2885,20.9819],[52.4563,20.5802],[52.5765,20.4805],[52.6133,20.3891],[52.6747,20.3712],[52.7084,20.331],[52.8236,20.2618],[52.8601,20.2876],[52.8959,20.2646],[52.9868,20.3441],[53.0141,20.3373],[53.0665,20.3686],[53.0975,20.4123],[53.3259,20.4399],[53.3461,20.396],[53.406,20.3409],[53.4907,20.3188],[53.5835,20.2533],[53.6558,20.3939],[53.7665,20.4655],[53.7867,20.499],[53.7771,20.5639],[53.8343,20.6832],[53.8421,20.7342],[53.8253,20.8606],[53.8494,20.9631],[53.8304,21.0642],[53.8537,21.2712],[53.8408,21.3096],[53.7482,21.3411],[53.6799,21.5261],[53.6473,21.5669],[53.6423,21.548]]},"lm_ruciane":{"km":30.1,"min":41,"pts":[[53.6423,21.548],[53.6472,21.5672],[53.6581,21.55],[53.6791,21.5276],[53.6885,21.4964],[53.6918,21.4949],[53.6961,21.4952],[53.7073,21.5036],[53.7127,21.5033],[53.7171,21.4971],[53.7222,21.4963],[53.7333,21.5061],[53.7386,21.5024],[53.7432,21.5063],[53.7464,21.5054],[53.7544,21.497],[53.7598,21.4999],[53.765,21.5059],[53.7654,21.5118],[53.7726,21.5273],[53.7729,21.533],[53.7895,21.5578],[53.7978,21.5636],[53.8014,21.5632],[53.8031,21.5586],[53.8029,21.5515],[53.8118,21.5504],[53.8275,21.5431],[53.842,21.5461],[53.8486,21.5382]]},"train_gizycko":{"km":321.6,"min":261,"pts":[[52.2286,21.0035],[52.2419,20.9938],[52.2475,21.0198],[52.2885,20.9819],[52.4563,20.5802],[52.5765,20.4805],[52.6133,20.3891],[52.6747,20.3712],[52.7084,20.331],[52.8236,20.2618],[52.8601,20.2876],[52.8959,20.2646],[52.9868,20.3441],[53.0141,20.3373],[53.0665,20.3686],[53.0975,20.4123],[53.3259,20.4399],[53.3461,20.396],[53.406,20.3409],[53.4907,20.3188],[53.5835,20.2533],[53.6558,20.3939],[53.7665,20.4655],[53.7867,20.499],[53.7771,20.5639],[53.8343,20.6832],[53.8421,20.7342],[53.8253,20.8601],[53.8495,20.9644],[53.8304,21.0642],[53.8514,21.2794],[53.8719,21.2778],[53.8847,21.311],[53.8863,21.4062],[53.9309,21.4826],[53.9577,21.6536],[54.0118,21.7356],[54.036,21.7434],[54.0347,21.7664]]},"lm_gizycko":{"km":45.2,"min":53,"pts":[[54.0347,21.7664],[54.0363,21.7674],[54.0353,21.7543],[54.0371,21.7474],[54.036,21.7434],[54.0322,21.7438],[54.0248,21.739],[54.0157,21.7394],[54.0123,21.736],[54.0085,21.7265],[53.9946,21.7114],[53.9883,21.6922],[53.9804,21.6854],[53.9578,21.6538],[53.9503,21.619],[53.9479,21.6172],[53.9481,21.6017],[53.9446,21.5841],[53.9457,21.5729],[53.9395,21.5562],[53.9381,21.5463],[53.9205,21.5538],[53.9043,21.5644],[53.8982,21.572],[53.8865,21.5761],[53.8778,21.5845],[53.8743,21.5946],[53.8657,21.5984],[53.8524,21.6152],[53.8434,21.6112],[53.8227,21.5927],[53.81,21.5848],[53.8013,21.5673],[53.8029,21.5515],[53.8118,21.5504],[53.8275,21.5431],[53.842,21.5461],[53.8486,21.5382]]}}};
+    const GEO = {"places":{"villa":[53.8487,21.538],"waw_zach":[52.2199,20.9647],"waw_cent":[52.2289,21.0033],"waw_wsch":[52.2516,21.0518],"mikolajki":[53.8027,21.5718],"mragowo":[53.8648,21.3046],"orzysz":[53.8104,21.9465],"ruciane":[53.6425,21.5478],"gizycko":[54.0347,21.7664],"olsztyn":[53.7866,20.4991],"kolno":[53.4106,21.9347],"pisz":[53.6275,21.8122],"ostroleka":[53.0842,21.5754],"vilnius":[54.6872,25.2797],"elk":[53.8281,22.3647]},"routes":{"car_direct":{"km":253.5,"min":212,"pts":[[52.2286,21.0035],[52.2738,20.9682],[52.3256,21.1524],[52.4342,21.2304],[52.4713,21.3258],[52.5586,21.4652],[52.5839,21.4977],[52.6244,21.5039],[52.7845,21.8591],[52.8158,21.881],[52.8227,21.9164],[52.8514,21.8714],[52.8871,21.8668],[52.9999,21.9121],[53.0824,22.0142],[53.1179,22.0208],[53.185,21.9787],[53.2489,22.1081],[53.3031,22.0289],[53.4049,21.9364],[53.4249,21.8885],[53.6291,21.8127],[53.6419,21.7399],[53.6439,21.578],[53.6885,21.4964],[53.7598,21.4999],[53.7978,21.5636],[53.8486,21.5382]]},"bus_orzysz":{"km":225.6,"min":179,"pts":[[52.2521,21.0508],[52.3072,21.0921],[52.3272,21.1545],[52.4347,21.231],[52.4977,21.3748],[52.5803,21.4945],[52.6244,21.5039],[52.7845,21.8591],[52.8158,21.881],[52.8235,21.9171],[52.8511,21.8717],[52.8871,21.8668],[52.9999,21.9121],[53.0824,22.0142],[53.1179,22.0208],[53.185,21.9787],[53.249,22.1081],[53.3031,22.0289],[53.4101,21.9355],[53.4254,21.8882],[53.6275,21.8125],[53.6381,21.7916],[53.6716,21.7954],[53.7428,21.8519],[53.7625,21.9004],[53.8104,21.9466]]},"lm_orzysz":{"km":41.1,"min":50,"pts":[[53.8104,21.9466],[53.8019,21.9102],[53.7997,21.8921],[53.8005,21.8776],[53.8079,21.8531],[53.8196,21.8371],[53.8205,21.8239],[53.8256,21.8082],[53.8253,21.795],[53.8492,21.7863],[53.8601,21.7679],[53.8603,21.76],[53.864,21.7528],[53.8679,21.7342],[53.8647,21.7137],[53.8574,21.6951],[53.8645,21.6607],[53.865,21.6513],[53.86,21.644],[53.8526,21.6383],[53.8506,21.6332],[53.8524,21.63],[53.8524,21.6152],[53.8434,21.6112],[53.8227,21.5927],[53.81,21.5848],[53.8054,21.5773],[53.8011,21.5643],[53.8031,21.5587],[53.8029,21.5515],[53.8118,21.5504],[53.8275,21.5431],[53.842,21.5461],[53.8486,21.5382]]},"bus_mikolajki":{"km":239.4,"min":233,"pts":[[52.2194,20.9662],[52.2567,20.9485],[52.2709,20.9634],[52.3256,21.1524],[52.4345,21.2307],[52.4994,21.3777],[52.5812,21.4956],[52.6232,21.5022],[52.6664,21.5983],[52.7479,21.6034],[52.7724,21.5481],[52.8088,21.5685],[52.9034,21.5628],[52.9747,21.6005],[53.0844,21.5754],[53.0944,21.5449],[53.1882,21.4536],[53.237,21.4671],[53.2842,21.3875],[53.3483,21.3805],[53.3853,21.3394],[53.44,21.3713],[53.4835,21.3583],[53.5193,21.3777],[53.6337,21.3305],[53.6535,21.3393],[53.6423,21.548],[53.6472,21.5672],[53.6908,21.4951],[53.7545,21.497],[53.803,21.5712]]},"lm_mikolajki":{"km":6.9,"min":15,"pts":[[53.803,21.5712],[53.8014,21.5675],[53.8011,21.5646],[53.8031,21.5586],[53.8029,21.5515],[53.8053,21.5507],[53.8118,21.5504],[53.8191,21.5464],[53.8232,21.5447],[53.8249,21.5446],[53.8275,21.5431],[53.8318,21.5432],[53.8362,21.546],[53.842,21.5461],[53.845,21.5441],[53.8473,21.5407],[53.849,21.5391],[53.8486,21.5382]]},"bus_mragowo":{"km":277.9,"min":202,"pts":[[52.2194,20.9662],[52.2569,20.9486],[52.2844,20.9888],[52.3506,20.8571],[52.3894,20.7271],[52.4394,20.6432],[52.4536,20.5841],[52.5765,20.4805],[52.6121,20.3904],[52.6751,20.3709],[52.7953,20.2716],[52.8281,20.2617],[52.8606,20.2875],[52.8951,20.2643],[52.9862,20.3438],[53.0163,20.3382],[53.0678,20.3697],[53.0931,20.4101],[53.1445,20.4275],[53.2299,20.4193],[53.3263,20.4399],[53.3461,20.396],[53.406,20.3409],[53.4907,20.3188],[53.5835,20.2533],[53.6548,20.3925],[53.7148,20.4292],[53.7029,20.46],[53.7074,20.5078],[53.7755,20.558],[53.8364,20.69],[53.8422,20.7397],[53.8253,20.8606],[53.8495,20.9668],[53.8304,21.0646],[53.8452,21.1398],[53.8423,21.2288],[53.8648,21.3046]]},"lm_mragowo":{"km":25.4,"min":37,"pts":[[53.8648,21.3046],[53.8546,21.3065],[53.8482,21.3054],[53.8412,21.309],[53.8419,21.3136],[53.8415,21.3205],[53.8376,21.3271],[53.8353,21.3291],[53.8327,21.3353],[53.8278,21.3549],[53.8285,21.3657],[53.832,21.3723],[53.8314,21.3802],[53.8287,21.388],[53.8292,21.3919],[53.8283,21.3999],[53.829,21.4031],[53.8288,21.4141],[53.824,21.429],[53.8249,21.4463],[53.8271,21.4476],[53.8279,21.4496],[53.8185,21.4638],[53.8107,21.4717],[53.8101,21.4751],[53.8117,21.4805],[53.8118,21.4871],[53.8095,21.4987],[53.8083,21.4997],[53.8053,21.4974],[53.8029,21.4973],[53.8025,21.507],[53.8078,21.5187],[53.8129,21.5224],[53.818,21.5242],[53.8211,21.5223],[53.8316,21.5217],[53.8365,21.5259],[53.8411,21.5269],[53.8498,21.5374],[53.849,21.5391],[53.8486,21.5382]]},"train_ruciane":{"km":310.8,"min":254,"pts":[[52.2286,21.0035],[52.2419,20.9938],[52.2475,21.0198],[52.2885,20.9819],[52.4563,20.5802],[52.5765,20.4805],[52.6133,20.3891],[52.6747,20.3712],[52.7084,20.331],[52.8236,20.2618],[52.8601,20.2876],[52.8959,20.2646],[52.9868,20.3441],[53.0141,20.3373],[53.0665,20.3686],[53.0975,20.4123],[53.3259,20.4399],[53.3461,20.396],[53.406,20.3409],[53.4907,20.3188],[53.5835,20.2533],[53.6558,20.3939],[53.7665,20.4655],[53.7867,20.499],[53.7771,20.5639],[53.8343,20.6832],[53.8421,20.7342],[53.8253,20.8606],[53.8494,20.9631],[53.8304,21.0642],[53.8537,21.2712],[53.8408,21.3096],[53.7482,21.3411],[53.6799,21.5261],[53.6473,21.5669],[53.6423,21.548]]},"lm_ruciane":{"km":30.1,"min":41,"pts":[[53.6423,21.548],[53.6472,21.5672],[53.6581,21.55],[53.6791,21.5276],[53.6885,21.4964],[53.6918,21.4949],[53.6961,21.4952],[53.7073,21.5036],[53.7127,21.5033],[53.7171,21.4971],[53.7222,21.4963],[53.7333,21.5061],[53.7386,21.5024],[53.7432,21.5063],[53.7464,21.5054],[53.7544,21.497],[53.7598,21.4999],[53.765,21.5059],[53.7654,21.5118],[53.7726,21.5273],[53.7729,21.533],[53.7895,21.5578],[53.7978,21.5636],[53.8014,21.5632],[53.8031,21.5586],[53.8029,21.5515],[53.8118,21.5504],[53.8275,21.5431],[53.842,21.5461],[53.8486,21.5382]]},"train_gizycko":{"km":321.6,"min":261,"pts":[[52.2286,21.0035],[52.2419,20.9938],[52.2475,21.0198],[52.2885,20.9819],[52.4563,20.5802],[52.5765,20.4805],[52.6133,20.3891],[52.6747,20.3712],[52.7084,20.331],[52.8236,20.2618],[52.8601,20.2876],[52.8959,20.2646],[52.9868,20.3441],[53.0141,20.3373],[53.0665,20.3686],[53.0975,20.4123],[53.3259,20.4399],[53.3461,20.396],[53.406,20.3409],[53.4907,20.3188],[53.5835,20.2533],[53.6558,20.3939],[53.7665,20.4655],[53.7867,20.499],[53.7771,20.5639],[53.8343,20.6832],[53.8421,20.7342],[53.8253,20.8601],[53.8495,20.9644],[53.8304,21.0642],[53.8514,21.2794],[53.8719,21.2778],[53.8847,21.311],[53.8863,21.4062],[53.9309,21.4826],[53.9577,21.6536],[54.0118,21.7356],[54.036,21.7434],[54.0347,21.7664]]},"lm_gizycko":{"km":45.2,"min":53,"pts":[[54.0347,21.7664],[54.0363,21.7674],[54.0353,21.7543],[54.0371,21.7474],[54.036,21.7434],[54.0322,21.7438],[54.0248,21.739],[54.0157,21.7394],[54.0123,21.736],[54.0085,21.7265],[53.9946,21.7114],[53.9883,21.6922],[53.9804,21.6854],[53.9578,21.6538],[53.9503,21.619],[53.9479,21.6172],[53.9481,21.6017],[53.9446,21.5841],[53.9457,21.5729],[53.9395,21.5562],[53.9381,21.5463],[53.9205,21.5538],[53.9043,21.5644],[53.8982,21.572],[53.8865,21.5761],[53.8778,21.5845],[53.8743,21.5946],[53.8657,21.5984],[53.8524,21.6152],[53.8434,21.6112],[53.8227,21.5927],[53.81,21.5848],[53.8013,21.5673],[53.8029,21.5515],[53.8118,21.5504],[53.8275,21.5431],[53.842,21.5461],[53.8486,21.5382]]},"vilnius_direct":{"km":353.4,"min":264,"pts":[[54.6872,25.2796],[54.6568,25.1465],[54.6966,25.019],[54.7535,24.9096],[54.7787,24.7926],[54.8106,24.4601],[54.9256,24.0712],[54.9398,23.8791],[54.8856,23.8188],[54.8106,23.8585],[54.6786,23.5748],[54.6311,23.4271],[54.5863,23.3812],[54.5775,23.306],[54.5525,23.2651],[54.4564,23.2011],[54.3938,23.2091],[54.3068,23.118],[54.2381,23.0777],[54.1381,22.9689],[54.1273,22.8854],[54.0933,22.869],[54.0427,22.8932],[54.0149,22.8719],[53.9928,22.8104],[53.9251,22.7508],[53.878,22.6596],[53.8557,22.5763],[53.8541,22.4757],[53.836,22.4258],[53.8413,22.3377],[53.7995,22.2404],[53.7886,22.1662],[53.7897,21.9792],[53.8108,21.9444],[53.8005,21.878],[53.8253,21.795],[53.8492,21.7863],[53.8679,21.7346],[53.8524,21.6152],[53.8011,21.5643],[53.8486,21.5382]]},"vilnius_orzysz":{"km":353.8,"min":265,"pts":[[54.6872,25.2796],[54.6568,25.1465],[54.6966,25.019],[54.7535,24.9096],[54.7787,24.7926],[54.8106,24.4601],[54.9256,24.0712],[54.9397,23.8786],[54.8856,23.8188],[54.8106,23.8585],[54.6786,23.5748],[54.6311,23.4271],[54.5863,23.3812],[54.5775,23.306],[54.5521,23.2647],[54.4564,23.2011],[54.3926,23.2083],[54.1501,22.9872],[54.1345,22.9594],[54.126,22.884],[54.0943,22.8689],[54.037,22.891],[54.0099,22.8656],[53.9915,22.8086],[53.9224,22.7468],[53.8571,22.5839],[53.8543,22.477],[53.836,22.4254],[53.8452,22.3604],[53.7926,22.2041],[53.7897,21.9792],[53.8104,21.9466],[53.8005,21.8776],[53.8253,21.795],[53.8492,21.7863],[53.8679,21.7342],[53.8524,21.6152],[53.8011,21.5643],[53.8486,21.5382]]}}};
 
-    const MAP_ROUTES = [
+    const HUBS = [
       {
         key: 'orzysz',
-        name: '🚌 GigaBus → Orzysz (спецрейс 31.12)',
+        name: 'Orzysz',
+        stopLabel: 'Orzysz (Rynek)',
+        verdict: 'По пути из Вильнюса (+1 мин)',
+        verdictClass: 'v-teal',
         color: '#0d9488',
         type: 'bus',
         mainKey: 'bus_orzysz',
         lmKey: 'lm_orzysz',
         stopKey: 'orzysz',
-        startKey: 'waw_wsch',
-        stopLabel: 'Orzysz (Rynek)',
-        summary: 'Единственный рейс 31.12: 13:00 → 16:20 (обратно 02.01: 09:25 и 13:25)',
-        mainInfo: '3 ч 20 м · 84,99 PLN · 15 мест (live)',
-        lmInfo: '41,1 км · 40–50 мин (объезд озера!)',
-        gmaps: 'https://www.google.com/maps/dir/Warszawa+Wschodnia/Orzysz/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
-        buy: 'https://www.gigabus.pl/',
-        buyLabel: 'GigaBus'
-      },
-      {
-        key: 'mikolajki',
-        name: '🚌 Автобус → Mikołajki',
-        color: '#059669',
-        type: 'bus',
-        mainKey: 'bus_mikolajki',
-        lmKey: 'lm_mikolajki',
-        stopKey: 'mikolajki',
-        startKey: 'waw_zach',
-        stopLabel: 'Mikołajki (Plac Kościelny)',
-        summary: 'Прямой PKS Polonus / FlixBus · 07:00 → 11:45 (обратно 15:00 → 19:40)',
-        mainInfo: '4 ч 45 м · 94,24 PLN · 5 мест (live)',
-        lmInfo: '6,9 км · 10–15 мин (такси 30–50 PLN)',
-        gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Miko%C5%82ajki/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
-        buy: 'https://www.flixbus.pl/',
-        buyLabel: 'FlixBus'
-      },
-      {
-        key: 'mragowo',
-        name: '🚌 Автобус → Mrągowo',
-        color: '#0284c7',
-        type: 'bus',
-        mainKey: 'bus_mragowo',
-        lmKey: 'lm_mragowo',
-        stopKey: 'mragowo',
-        startKey: 'waw_zach',
-        stopLabel: 'Mrągowo (Dworzec Kolejowy)',
-        summary: 'Прямой PKS Polonus / FlixBus · 06:15 (5 мест) и 15:30 (1 место!)',
-        mainInfo: '4 ч 35 м · 82,74 PLN (live)',
-        lmInfo: '25,4 км · 25–35 мин (такси 85–110 PLN)',
-        gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Mr%C4%85gowo/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
-        buy: 'https://www.flixbus.pl/',
-        buyLabel: 'FlixBus'
+        bestTrip: '🚌 GigaBus · 13:00 → 16:20',
+        bestSub: '84,99 PLN · 15 мест · обратно 02.01 в 13:25 (20 мест)',
+        fromVilnius: '+0,4 км (+1 мин)',
+        fromVilniusCls: 'v-good',
+        fromWarsaw: '+20,6 км (+21 мин)',
+        fromWarsawCls: 'v-mid',
+        roundTripHome: '82 км (~85–95 мин)',
+        roundTripCls: 'v-far',
+        taxi: 'Дорого / лучше забор',
+        advice: '<b>Идеальный вариант, если синхронизироваться с машиной из Вильнюса</b> — она едет прямо через Orzysz в сторону дома (+1 мин крюка), и вы приезжаете ровно в 16:20, то есть у дома будете к чекину в 17:00. Если ехать за вами уже из дома, водителю придётся крутить 82 км вокруг озера.',
+        chatMsg: 'Смотрю GigaBus 31.12 в 13:00 → 16:20 в Orzysz (84,99 PLN, 15 мест). Он ровно по трассе из Вильнюса (+1 мин) — сможете подхватить по пути в 16:20 или забрать оттуда?',
+        buyUrl: 'https://www.gigabus.pl/',
+        buyLabel: 'Купить GigaBus',
+        gmaps: 'https://www.google.com/maps/dir/Warszawa+Wschodnia/Orzysz/Stare+Sady+14B,+11-730+Miko%C5%82ajki'
       },
       {
         key: 'ruciane',
-        name: '🚆 Поезд → Ruciane-Nida',
+        name: 'Ruciane-Nida',
+        stopLabel: 'Ruciane-Nida (жд)',
+        verdict: 'По пути из Варшавы (+6 мин)',
+        verdictClass: 'v-indigo',
         color: '#4f46e5',
         type: 'train',
         mainKey: 'train_ruciane',
         lmKey: 'lm_ruciane',
         stopKey: 'ruciane',
-        startKey: 'waw_cent',
-        stopLabel: 'Ruciane-Nida (жд станция)',
-        summary: 'LIVE Bilkom 31.12: 11:54 → 15:26 (IC+IC, 3ч 32м); обратно 02.01: 12:31 → 16:11',
-        mainInfo: '3 ч 32 м · 1 пересадка (live Bilkom)',
-        lmInfo: '30,1 км · 30–40 мин до дома',
-        gmaps: 'https://www.google.com/maps/dir/Ruciane-Nida/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
-        buy: 'https://bilkom.pl/',
-        buyLabel: 'Bilkom / PKP'
+        bestTrip: '🚆 Поезд PKP · 11:54 → 15:26',
+        bestSub: '3 ч 32 м (1 перес. IC+IC) · обратно 02.01 в 12:31 → 16:11',
+        fromVilnius: 'В стороне (из дома 30 км)',
+        fromVilniusCls: 'v-mid',
+        fromWarsaw: '+2,6 км (+6 мин)',
+        fromWarsawCls: 'v-good',
+        roundTripHome: '60 км (~65–75 мин)',
+        roundTripCls: 'v-mid',
+        taxi: '~100–130 PLN',
+        advice: '<b>Лучший вариант на поезде и идеальная стыковка с машиной из Варшавы</b> — трасса из Варшавы проходит буквально мимо станции (+6 мин крюка). Поезд приезжает в 15:26, у дома будете к ~16:10. Обратно 2 января идеальный поезд в 12:31 после выезда.',
+        chatMsg: 'Смотрю поезд PKP 31.12 в 11:54 → 15:26 до Ruciane-Nida (3ч 32м, обратно 02.01 в 12:31). Это по трассе из Варшавы (+6 мин) — сможет кто-то подхватить в 15:26?',
+        buyUrl: 'https://bilkom.pl/',
+        buyLabel: 'Купить на Bilkom',
+        gmaps: 'https://www.google.com/maps/dir/Ruciane-Nida/Stare+Sady+14B,+11-730+Miko%C5%82ajki'
+      },
+      {
+        key: 'mikolajki',
+        name: 'Mikołajki',
+        stopLabel: 'Mikołajki (Plac Kościelny)',
+        verdict: 'Ближе всех к дому (10 мин)',
+        verdictClass: 'v-gold',
+        color: '#059669',
+        type: 'bus',
+        mainKey: 'bus_mikolajki',
+        lmKey: 'lm_mikolajki',
+        stopKey: 'mikolajki',
+        bestTrip: '🚌 Polonus / FlixBus · 07:00 → 11:45',
+        bestSub: '94,24 PLN · 5 мест · обратно 02.01 в 15:00 → 19:40',
+        fromVilnius: 'По пути (через центр)',
+        fromVilniusCls: 'v-good',
+        fromWarsaw: '+1,6 км (+3 мин)',
+        fromWarsawCls: 'v-good',
+        roundTripHome: '14 км (~20–25 мин)',
+        roundTripCls: 'v-good',
+        taxi: '30–50 PLN (10 мин!)',
+        advice: '<b>Самая беспроблемная точка для забора и вообще без напряга:</b> до дома 6,9 км (~10–15 мин), местное такси стоит 30–50 PLN, а водителю из дома мотнуться — всего 20 минут. Единственный минус — автобус выезжает в 07:00 и вы в городе уже в 11:45 (придётся посидеть в кафе до заезда в 17:00).',
+        chatMsg: 'Смотрю прямой автобус 31.12 в 07:00 → 11:45 до Mikołajki (94,24 PLN, обратно 02.01 в 15:00). До дома всего 10 мин — доедем на такси или закинете потом.',
+        buyUrl: 'https://www.flixbus.pl/',
+        buyLabel: 'Купить FlixBus',
+        gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Miko%C5%82ajki/Stare+Sady+14B,+11-730+Miko%C5%82ajki'
+      },
+      {
+        key: 'mragowo',
+        name: 'Mrągowo',
+        stopLabel: 'Mrągowo (Dworzec Kolejowy)',
+        verdict: 'Рядом Lidl / ТЦ · 1 место вечер',
+        verdictClass: 'v-sky',
+        color: '#0284c7',
+        type: 'bus',
+        mainKey: 'bus_mragowo',
+        lmKey: 'lm_mragowo',
+        stopKey: 'mragowo',
+        bestTrip: '🚌 Polonus / FlixBus · 15:30 → 20:05',
+        bestSub: '82,74 PLN · 1 место! (также 06:15 — 5 мест) · обр. 13:00',
+        fromVilnius: 'Дальше дома (+25 км)',
+        fromVilniusCls: 'v-mid',
+        fromWarsaw: '+48 км (+27 мин)',
+        fromWarsawCls: 'v-mid',
+        roundTripHome: '51 км (~55–65 мин)',
+        roundTripCls: 'v-mid',
+        taxi: '85–110 PLN (25–30 мин)',
+        advice: '<b>Удобно, если нужно ехать после обеда (или совместить с дозакупкой в Lidl/ТЦ)</b> — но на вечерний рейс 15:30 → 20:05 остаётся <b>всего 1 билет</b>. Если едешь один и готов взять такси (~100 PLN) или договориться о заборе в 20:05 — рабочий запасной вариант.',
+        chatMsg: 'Смотрю автобус 31.12 в 15:30 → 20:05 до Mrągowo (82,74 PLN, остался 1 билет). От дома ~25 мин — сможет кто-то подхватить вечером или проще на такси?',
+        buyUrl: 'https://www.flixbus.pl/',
+        buyLabel: 'Купить FlixBus',
+        gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Mr%C4%85gowo/Stare+Sady+14B,+11-730+Miko%C5%82ajki'
       },
       {
         key: 'gizycko',
-        name: '🚆 Поезд IC → Giżycko',
+        name: 'Giżycko',
+        stopLabel: 'Giżycko (жд / автовокзал)',
+        verdict: 'Прямой поезд IC, но далеко',
+        verdictClass: 'v-slate',
         color: '#7c3aed',
         type: 'train',
         mainKey: 'train_gizycko',
         lmKey: 'lm_gizycko',
         stopKey: 'gizycko',
-        startKey: 'waw_cent',
-        stopLabel: 'Giżycko (жд / автовокзал)',
-        summary: 'LIVE Bilkom 31.12: 07:42 → 11:42 (прямой IC) · 13:21 → 17:16 (1 перес.)',
-        mainInfo: '3 ч 55 м – 4 ч (live Bilkom)',
-        lmInfo: '45,2 км · 45–53 мин до дома',
-        gmaps: 'https://www.google.com/maps/dir/Gi%C5%BCycko/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
-        buy: 'https://bilkom.pl/',
-        buyLabel: 'Bilkom / PKP'
-      },
-      {
-        key: 'car',
-        name: '🚗 Авто / BlaBlaCar напрямую',
-        color: '#d97706',
-        type: 'car',
-        mainKey: 'car_direct',
-        lmKey: null,
-        stopKey: 'villa',
-        startKey: 'waw_cent',
-        stopLabel: 'Villa Morela (Stare Sady 14B)',
-        summary: 'Прямо до двери в любое время (или попутчик на BlaBlaCar)',
-        mainInfo: '253,5 км · ~3 ч 32 мин (зимой +30–60 мин)',
-        lmInfo: '0 км — сразу к дому',
-        gmaps: 'https://www.google.com/maps/dir/Warszawa/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
-        buy: 'https://www.blablacar.pl/',
-        buyLabel: 'BlaBlaCar'
+        bestTrip: '🚆 Прямой IC · 07:42 → 11:42 / 13:21 → 17:16',
+        bestSub: 'Обратно 02.01: прямой IC 16:24 → 20:15 (3 ч 51 м)',
+        fromVilnius: '+6,7 км (+29 мин)',
+        fromVilniusCls: 'v-mid',
+        fromWarsaw: '+55 км (+56 мин)',
+        fromWarsawCls: 'v-far',
+        roundTripHome: '90 км (~95–105 мин)',
+        roundTripCls: 'v-far',
+        taxi: 'Дорого (~150+ PLN)',
+        advice: '<b>Имеет смысл только ради прямого поезда без пересадок</b> (утром 07:42 туда или 16:24 обратно 2-го числа). Но для забора из дома это самая дальняя точка — 45 км в одну сторону (почти 1 ч 40 м туда-обратно).',
+        chatMsg: 'Смотрю поезд до Giżycko (31.12 в 07:42 прямой или 13:21 с пересадкой). Далековато от дома (45 км) — вообще реально оттуда забрать или лучше Orzysz / Ruciane-Nida?',
+        buyUrl: 'https://bilkom.pl/',
+        buyLabel: 'Купить на Bilkom',
+        gmaps: 'https://www.google.com/maps/dir/Gi%C5%BCycko/Stare+Sady+14B,+11-730+Miko%C5%82ajki'
       }
     ];
 
@@ -991,11 +1000,11 @@
       {
         id: 'gb-1300', routeKey: 'orzysz', type: 'bus', typeLabel: 'Автобус',
         carrier: 'GigaBus (прямой · единственный рейс 31.12)',
-        dep: '13:00', arr: '16:20', depSub: 'Далее до Giżycko 16:45 (89,99 PLN)',
+        dep: '13:00', arr: '16:20', depSub: 'Далее Giżycko 16:45 (89,99 PLN)',
         duration: '3 ч 20 м', from: 'Warszawa Wschodni / Wileński', to: 'Orzysz (Rynek)',
-        lastMile: '41,1 км · 40–50 мин (приедешь к ~17:10!)', lastMileMin: 50,
-        price: '84,99 PLN', statusKind: 'ok', statusText: 'Свободно 15 мест (live)',
-        badge: '★ Ровно к заезду в 17:00', highlight: true, available: true,
+        lastMile: 'По пути из Вильнюса (+1 мин!) · из дома 41 км', lastMileMin: 45,
+        price: '84,99 PLN', statusKind: 'ok', statusText: '15 мест (live)',
+        badge: '★ Под машину из Вильнюса', highlight: true, available: true,
         url: 'https://www.gigabus.pl/', btnText: 'GigaBus →',
         gmaps: 'https://www.google.com/maps/dir/Warszawa+Wschodnia/Orzysz/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
         startMin: 13 * 60, endMin: 16 * 60 + 20, tlLabel: 'Orzysz 13:00 (GigaBus)'
@@ -1005,9 +1014,9 @@
         carrier: 'PKP Intercity (IC 35124 + IC 81106 · 1 перес.)',
         dep: '11:54', arr: '15:26', depSub: 'Подтверждено в Bilkom на 31.12',
         duration: '3 ч 32 м', from: 'Warszawa Centralna', to: 'Ruciane-Nida',
-        lastMile: '30,1 км · 30–40 мин (у дома к ~16:10)', lastMileMin: 40,
-        price: 'Чек в Bilkom', statusKind: 'ok', statusText: 'В расписании 31.12 (live)',
-        badge: '★ Лучший поезд по времени', highlight: true, available: true,
+        lastMile: 'По пути из Варшавы (+6 мин!) · из дома 30 км', lastMileMin: 35,
+        price: 'Чек в Bilkom', statusKind: 'ok', statusText: 'В расписании (live)',
+        badge: '★ Под машину из Варшавы', highlight: true, available: true,
         url: 'https://bilkom.pl/', btnText: 'Bilkom →',
         gmaps: 'https://www.google.com/maps/dir/Ruciane-Nida/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
         startMin: 11 * 60 + 54, endMin: 15 * 60 + 26, tlLabel: 'Ruciane-Nida 11:54 (PKP)'
@@ -1018,8 +1027,8 @@
         dep: '07:00', arr: '11:45', depSub: 'Ранний приезд (чекин в 17:00)',
         duration: '4 ч 45 м', from: 'Warszawa Zachodnia', to: 'Mikołajki (Plac Kościelny)',
         lastMile: '6,9 км · 10–15 мин · такси 30–50 PLN', lastMileMin: 15,
-        price: '94,24 PLN', statusKind: 'ok', statusText: 'Свободно 5 мест (live)',
-        badge: '★ Ближе всего к дому', highlight: true, available: true,
+        price: '94,24 PLN', statusKind: 'ok', statusText: '5 мест (live)',
+        badge: '★ Ближе всего (можно такси)', highlight: true, available: true,
         url: 'https://www.flixbus.pl/', btnText: 'FlixBus →',
         gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Miko%C5%82ajki/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
         startMin: 7 * 60, endMin: 11 * 60 + 45, tlLabel: 'Mikołajki 07:00 (Polonus)'
@@ -1030,7 +1039,7 @@
         dep: '15:30', arr: '20:05', depSub: 'Вечерний рейс',
         duration: '4 ч 35 м', from: 'Warszawa Zachodnia', to: 'Mrągowo (Dworzec Kolejowy)',
         lastMile: '25,4 км · 25–35 мин · такси 85–110 PLN', lastMileMin: 35,
-        price: '82,74 PLN', statusKind: 'warn', statusText: 'Осталось 1 место! (live)',
+        price: '82,74 PLN', statusKind: 'warn', statusText: 'Осталось 1 место!',
         badge: '⚡ Последний билет', highlight: false, available: true,
         url: 'https://www.flixbus.pl/', btnText: 'FlixBus →',
         gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Mr%C4%85gowo/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
@@ -1041,8 +1050,8 @@
         carrier: 'PKP Intercity (EIP 3552 + IC 71116 · 1 перес.)',
         dep: '13:21', arr: '17:16', depSub: 'Также 13:42 → 17:48 (IC+IC, 4ч 06м)',
         duration: '3 ч 55 м', from: 'Warszawa Centralna', to: 'Giżycko',
-        lastMile: '45,2 км · 45–53 мин', lastMileMin: 50,
-        price: 'Чек в Bilkom', statusKind: 'ok', statusText: 'В расписании 31.12 (live)',
+        lastMile: '45,2 км · 45–53 мин (далеко от дома)', lastMileMin: 50,
+        price: 'Чек в Bilkom', statusKind: 'ok', statusText: 'В расписании (live)',
         badge: '', highlight: false, available: true,
         url: 'https://bilkom.pl/', btnText: 'Bilkom →',
         gmaps: 'https://www.google.com/maps/dir/Gi%C5%BCycko/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
@@ -1066,7 +1075,7 @@
         dep: '06:15', arr: '10:55', depSub: 'Очень ранний рейс',
         duration: '4 ч 40 м', from: 'Warszawa Zachodnia', to: 'Mrągowo (Dworzec Kolejowy)',
         lastMile: '25,4 км · 25–35 мин · такси 85–110 PLN', lastMileMin: 35,
-        price: '82,74 PLN', statusKind: 'ok', statusText: 'Свободно 5 мест (live)',
+        price: '82,74 PLN', statusKind: 'ok', statusText: '5 мест (live)',
         badge: '', highlight: false, available: true,
         url: 'https://www.flixbus.pl/', btnText: 'FlixBus →',
         gmaps: 'https://www.google.com/maps/dir/Warszawa+Zachodnia/Mr%C4%85gowo/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
@@ -1074,11 +1083,11 @@
       },
       {
         id: 'pkp-ruc-1554', routeKey: 'ruciane', type: 'train', typeLabel: 'Поезд',
-        carrier: 'PKP + Polregio (IC 35128 + REG 95949 · 1 перес.)',
+        carrier: 'PKP + Polregio (IC 35128 + REG 95949)',
         dep: '15:54', arr: '20:59', depSub: 'Последний вечерний поезд 31.12',
         duration: '5 ч 05 м', from: 'Warszawa Centralna', to: 'Ruciane-Nida',
         lastMile: '30,1 км · 30–40 мин', lastMileMin: 40,
-        price: 'Чек в Bilkom', statusKind: 'info', statusText: 'Поздний приезд (live)',
+        price: 'Чек в Bilkom', statusKind: 'info', statusText: 'Поздний приезд',
         badge: '', highlight: false, available: true,
         url: 'https://bilkom.pl/', btnText: 'Bilkom →',
         gmaps: 'https://www.google.com/maps/dir/Ruciane-Nida/Stare+Sady+14B,+11-730+Miko%C5%82ajki',
@@ -1116,8 +1125,8 @@
         carrier: 'PKS Polonus / FlixBus (прямой)',
         dep: '15:00', arr: '19:40', depSub: 'Без пересадок',
         duration: '4 ч 40 м', from: 'Mikołajki (Plac Kościelny)', to: 'Warszawa Zachodnia',
-        lastMile: '6,9 км · 10–15 мин от дома', price: '94,24 PLN',
-        statusKind: 'ok', statusText: 'Свободно 5 мест (live)',
+        lastMile: '6,9 км · 10–15 мин от дома (такси 30–50 PLN)', price: '94,24 PLN',
+        statusKind: 'ok', statusText: '5 мест (live)',
         badge: '★ Прямо из Миколаек', highlight: true, available: true,
         url: 'https://www.flixbus.pl/', btnText: 'FlixBus →',
         gmaps: 'https://www.google.com/maps/dir/Stare+Sady+14B,+11-730+Miko%C5%82ajki/Miko%C5%82ajki/Warszawa+Zachodnia'
@@ -1127,8 +1136,8 @@
         carrier: 'GigaBus (прямой)',
         dep: '13:25', arr: '16:45', depSub: 'Из Giżycko 13:00 (89,99 PLN)',
         duration: '3 ч 20 м', from: 'Orzysz (Rynek)', to: 'Warszawa Wileński / Wschodni',
-        lastMile: '41,1 км · 40–50 мин от дома', price: '84,99 PLN',
-        statusKind: 'ok', statusText: 'Свободно 20 мест (live)',
+        lastMile: 'По пути в Вильнюс (+1 мин!) · 41 км от дома', price: '84,99 PLN',
+        statusKind: 'ok', statusText: '20 мест (live)',
         badge: '★ Удобно после выезда в 11:00', highlight: true, available: true,
         url: 'https://www.gigabus.pl/', btnText: 'GigaBus →',
         gmaps: 'https://www.google.com/maps/dir/Stare+Sady+14B,+11-730+Miko%C5%82ajki/Orzysz/Warszawa+Wschodnia'
@@ -1138,8 +1147,8 @@
         carrier: 'PKP Intercity (IC 18106 + IC 53124 · 1 перес.)',
         dep: '12:31', arr: '16:11', depSub: 'Также 15:53 → 20:11 (REG+IC, 4ч 18м)',
         duration: '3 ч 40 м', from: 'Ruciane-Nida', to: 'Warszawa Centralna',
-        lastMile: '30,1 км · 30–40 мин от дома', price: 'Чек в Bilkom',
-        statusKind: 'ok', statusText: 'В расписании 02.01 (live)',
+        lastMile: 'По пути в Варшаву (+6 мин!) · 30 км от дома', price: 'Чек в Bilkom',
+        statusKind: 'ok', statusText: 'В расписании (live)',
         badge: '★ Быстрый поезд после чекаута', highlight: true, available: true,
         url: 'https://bilkom.pl/', btnText: 'Bilkom →',
         gmaps: 'https://www.google.com/maps/dir/Stare+Sady+14B,+11-730+Miko%C5%82ajki/Ruciane-Nida'
@@ -1150,7 +1159,7 @@
         dep: '13:00', arr: '17:55', depSub: 'Удобно после чекаута',
         duration: '4 ч 55 м', from: 'Mrągowo (Dworzec Kolejowy)', to: 'Warszawa Zachodnia',
         lastMile: '25,4 км · 25–35 мин от дома', price: '82,74 PLN',
-        statusKind: 'ok', statusText: 'Свободно 5 мест (live)',
+        statusKind: 'ok', statusText: '5 мест (live)',
         badge: '', highlight: false, available: true,
         url: 'https://www.flixbus.pl/', btnText: 'FlixBus →',
         gmaps: 'https://www.google.com/maps/dir/Stare+Sady+14B,+11-730+Miko%C5%82ajki/Mr%C4%85gowo/Warszawa+Zachodnia'
@@ -1161,7 +1170,7 @@
         dep: '09:00', arr: '13:40', depSub: 'Ранний выезд',
         duration: '4 ч 40 м', from: 'Mrągowo (Dworzec Kolejowy)', to: 'Warszawa Zachodnia',
         lastMile: '25,4 км · 25–35 мин от дома', price: '82,74 PLN',
-        statusKind: 'ok', statusText: 'Свободно 4 места (live)',
+        statusKind: 'ok', statusText: '4 места (live)',
         badge: '', highlight: false, available: true,
         url: 'https://www.flixbus.pl/', btnText: 'FlixBus →',
         gmaps: 'https://www.google.com/maps/dir/Stare+Sady+14B,+11-730+Miko%C5%82ajki/Mr%C4%85gowo/Warszawa+Zachodnia'
@@ -1172,7 +1181,7 @@
         dep: '09:25', arr: '12:45', depSub: 'Из Giżycko 09:00 (89,99 PLN)',
         duration: '3 ч 20 м', from: 'Orzysz (Rynek)', to: 'Warszawa Wileński / Wschodni',
         lastMile: '41,1 км · 40–50 мин от дома', price: '84,99 PLN',
-        statusKind: 'ok', statusText: 'Свободно 8 мест (live)',
+        statusKind: 'ok', statusText: '8 мест (live)',
         badge: '', highlight: false, available: true,
         url: 'https://www.gigabus.pl/', btnText: 'GigaBus →',
         gmaps: 'https://www.google.com/maps/dir/Stare+Sady+14B,+11-730+Miko%C5%82ajki/Orzysz/Warszawa+Wschodnia'
@@ -1180,7 +1189,7 @@
       {
         id: 'back-pkp-giz-1624', routeKey: 'gizycko', type: 'train', typeLabel: 'Поезд',
         carrier: 'PKP Intercity (IC 51122 · ПРЯМОЙ)',
-        dep: '16:24', arr: '20:15', depSub: 'Также прямой 06:22 → 10:15 (IC 56120) и 13:19 → 17:23 (1 перес.)',
+        dep: '16:24', arr: '20:15', depSub: 'Также прямой 06:22 → 10:15 и 13:19 → 17:23 (1 перес.)',
         duration: '3 ч 51 м', from: 'Giżycko', to: 'Warszawa Centralna',
         lastMile: '45,2 км · 45–53 мин от дома', price: 'Чек в Bilkom',
         statusKind: 'ok', statusText: 'Прямой 02.01 (live)',
@@ -1205,22 +1214,22 @@
       dir: 'all',
       type: 'all',
       hideUnavail: false,
-      selectedRoute: null
+      selectedHub: 'orzysz',
+      showVilnius: true,
+      showWarsawCar: true
     };
 
     const icons = { bus: '🚌', train: '🚆', car: '🚗' };
 
-    // --- LEAFLET MAP ---
     let map = null;
-    const layerMap = {};
+    let vilniusLine = null;
+    let warsawCarLine = null;
+    const hubLayers = {};
 
     function initMap() {
-      if (typeof L === 'undefined') {
-        document.getElementById('map').innerHTML = '<div style="padding:28px;text-align:center;color:#475569;">Для загрузки подложки карты OpenStreetMap нужен интернет. Ниже доступны все ссылки на Google Maps и расписания.</div>';
-        return;
-      }
-
+      if (typeof L === 'undefined') return;
       map = L.map('map', { zoomControl: true, scrollWheelZoom: true });
+
       const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
         attribution: 'Tiles &copy; Esri',
         maxZoom: 19
@@ -1230,191 +1239,280 @@
         maxZoom: 19
       });
       const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenTopoMap (CC-BY-SA)',
+        attribution: '&copy; OpenTopoMap',
         maxZoom: 17
       });
       L.control.layers({ 'Дороги (Esri)': esri, 'OpenStreetMap': osm, 'Топо (озёра)': topo }, null, { position: 'topright' }).addTo(map);
 
-      // Draw all routes
-      MAP_ROUTES.forEach(r => {
-        const mainGeo = GEO.routes[r.mainKey];
-        const lmGeo = r.lmKey ? GEO.routes[r.lmKey] : null;
+      // Driver corridors: Vilnius -> Villa & Warsaw -> Villa
+      vilniusLine = L.polyline(GEO.routes.vilnius_direct.pts, {
+        color: '#9333ea',
+        weight: 4,
+        opacity: 0.72,
+        dashArray: '10, 8'
+      }).addTo(map);
+      vilniusLine.bindTooltip('<b>🟣 Трасса машины из Вильнюса</b><br>353 км · проходит прямо через Orzysz (+1 мин!) и Mikołajki', { sticky: true });
+
+      warsawCarLine = L.polyline(GEO.routes.car_direct.pts, {
+        color: '#d97706',
+        weight: 4,
+        opacity: 0.72,
+        dashArray: '10, 8'
+      }).addTo(map);
+      warsawCarLine.bindTooltip('<b>🟠 Трасса машины из Варшавы</b><br>253,5 км · проходит мимо Ruciane-Nida (+6 мин) и Mikołajki (+3 мин)', { sticky: true });
+
+      // Public transit hubs + last mile
+      HUBS.forEach(h => {
+        const mainGeo = GEO.routes[h.mainKey];
+        const lmGeo = GEO.routes[h.lmKey];
 
         const mainLine = L.polyline(mainGeo.pts, {
-          color: r.color,
+          color: h.color,
           weight: 4,
-          opacity: 0.78
+          opacity: 0.75
         }).addTo(map);
+        mainLine.on('click', () => pickHub(h.key, false));
+        mainLine.bindTooltip(`<b>${h.name}</b><br>${h.bestTrip}`, { sticky: true });
 
-        mainLine.on('click', () => selectRoute(r.key, true));
-        mainLine.bindTooltip(`<b>${r.name}</b><br>${r.mainInfo}`, { sticky: true });
+        const lmLine = L.polyline(lmGeo.pts, {
+          color: '#e11d48',
+          weight: 4,
+          opacity: 0.85,
+          dashArray: '6, 6'
+        }).addTo(map);
+        lmLine.on('click', () => pickHub(h.key, false));
+        lmLine.bindTooltip(`<b>Забор: ${h.name} → Villa Morela</b><br>${lmGeo.km} км (~${lmGeo.min} мин в одну сторону)`, { sticky: true });
 
-        let lmLine = null;
-        if (lmGeo) {
-          lmLine = L.polyline(lmGeo.pts, {
-            color: '#dc2626',
-            weight: 3.5,
-            opacity: 0.75,
-            dashArray: '7, 7'
-          }).addTo(map);
-          lmLine.on('click', () => selectRoute(r.key, true));
-          lmLine.bindTooltip(`<b>Последняя миля: ${r.stopLabel} → Villa Morela</b><br>${r.lmInfo}`, { sticky: true });
-        }
+        const [lat, lon] = GEO.places[h.stopKey];
+        const marker = L.circleMarker([lat, lon], {
+          radius: 8,
+          fillColor: h.color,
+          color: '#ffffff',
+          weight: 3,
+          fillOpacity: 1
+        }).addTo(map);
+        marker.bindTooltip(`<b>${h.name}</b> · ${lmGeo.km} км до дома`, { direction: 'top', offset: [0, -8] });
+        marker.on('click', () => pickHub(h.key, false));
 
-        // Stop marker
-        let stopMarker = null;
-        if (r.stopKey !== 'villa') {
-          const [lat, lon] = GEO.places[r.stopKey];
-          stopMarker = L.circleMarker([lat, lon], {
-            radius: 7,
-            fillColor: r.color,
-            color: '#ffffff',
-            weight: 2.5,
-            fillOpacity: 1
-          }).addTo(map);
-          stopMarker.bindPopup(`
-            <b>${r.stopLabel}</b><br>
-            ${r.summary}<br>
-            <span style="color:#dc2626;font-weight:700;">До дома: ${r.lmInfo}</span><br>
-            <a href="${r.gmaps}" target="_blank" rel="noopener">Открыть в Google Maps →</a>
-          `);
-          stopMarker.on('click', () => selectRoute(r.key, false));
-        }
-
-        layerMap[r.key] = { mainLine, lmLine, stopMarker, def: r };
+        hubLayers[h.key] = { mainLine, lmLine, marker };
       });
 
-      // Warsaw pin
-      const wawIcon = L.divIcon({
+      // City pins
+      const makePin = (txt, bg, sz = 30) => L.divIcon({
         className: '',
-        html: '<div class="custom-pin" style="width:30px;height:30px;background:#0f172a;">W</div>',
-        iconSize: [30, 30],
-        iconAnchor: [15, 15]
+        html: `<div class="custom-pin" style="width:${sz}px;height:${sz}px;background:${bg};">${txt}</div>`,
+        iconSize: [sz, sz],
+        iconAnchor: [sz / 2, sz / 2]
       });
-      L.marker(GEO.places.waw_cent, { icon: wawIcon })
-        .addTo(map)
-        .bindPopup('<b>Варшава (старт)</b><br>Zachodnia (Polonus/FlixBus)<br>Wschodni / Wileński (GigaBus)<br>Centralna (PKP Intercity)');
 
-      // Villa Morela pin
-      const villaIcon = L.divIcon({
-        className: '',
-        html: '<div class="custom-pin" style="width:34px;height:34px;background:#dc2626;font-size:16px;">🏠</div>',
-        iconSize: [34, 34],
-        iconAnchor: [17, 17]
-      });
-      L.marker(GEO.places.villa, { icon: villaIcon, zIndexOffset: 1000 })
-        .addTo(map)
-        .bindPopup('<b>🏠 Villa Morela (НГ 2027)</b><br>Stare Sady 14B, 11-730 Mikołajki<br>Заезд 31.12 с 17:00 · Выезд 02.01 до 11:00<br><a href="https://www.google.com/maps/search/?api=1&query=53.8487,21.5380" target="_blank" rel="noopener">Открыть в Google Maps →</a>');
+      L.marker(GEO.places.waw_cent, { icon: makePin('W', '#0f172a', 30) }).addTo(map)
+        .bindPopup('<b>Варшава</b><br>Zachodnia (Polonus/FlixBus)<br>Wschodni / Wileński (GigaBus)<br>Centralna (PKP)');
+      L.marker(GEO.places.vilnius, { icon: makePin('V', '#7e22ce', 30) }).addTo(map)
+        .bindPopup('<b>Вильнюс</b><br>Старт машины из Вильнюса (трасса идёт прямо через Ełk → Orzysz → Mikołajki)');
+      L.marker(GEO.places.villa, { icon: makePin('🏠', '#e11d48', 36), zIndexOffset: 1000 }).addTo(map)
+        .bindPopup('<b>🏠 Villa Morela (НГ 2027)</b><br>Stare Sady 14B, 11-730 Mikołajki<br>Заезд 31.12 с 17:00');
 
-      fitAll();
-    }
-
-    function fitAll() {
-      if (!map) return;
-      map.fitBounds([
-        [52.10, 20.30],
-        [54.15, 22.15]
-      ], { padding: [24, 24] });
+      fitMazury();
+      updateMapStyles();
     }
 
     function fitMazury() {
       if (!map) return;
-      map.fitBounds([
-        [53.58, 21.22],
-        [54.08, 22.02]
-      ], { padding: [28, 28] });
+      map.fitBounds([[53.59, 21.22], [54.08, 22.05]], { padding: [30, 30] });
     }
 
-    function selectRoute(key, shouldZoom) {
-      state.selectedRoute = (state.selectedRoute === key && !shouldZoom) ? null : key;
-      updateMapStyles(shouldZoom);
-      renderRouteCards();
-      renderRows('tbody-out', OUTBOUND);
-      renderRows('tbody-back', RETURN);
-    }
-
-    function updateMapStyles(shouldZoom) {
+    function fitAll() {
       if (!map) return;
-      const sel = state.selectedRoute;
-      Object.entries(layerMap).forEach(([k, obj]) => {
-        const isSel = !sel || sel === k;
-        obj.mainLine.setStyle({
-          weight: sel === k ? 6 : (sel ? 2.5 : 4),
-          opacity: isSel ? 0.92 : 0.16
-        });
-        if (sel === k) obj.mainLine.bringToFront();
+      map.fitBounds([[52.10, 20.30], [54.78, 25.40]], { padding: [26, 26] });
+    }
 
-        if (obj.lmLine) {
-          obj.lmLine.setStyle({
-            weight: sel === k ? 5 : (sel ? 2 : 3.5),
-            opacity: isSel ? 0.95 : 0.14
-          });
-          if (sel === k) obj.lmLine.bringToFront();
-        }
-        if (obj.stopMarker) {
-          obj.stopMarker.setStyle({
-            radius: sel === k ? 9 : 6.5,
-            fillOpacity: isSel ? 1 : 0.25,
-            opacity: isSel ? 1 : 0.3
-          });
+    function updateMapStyles() {
+      if (!map) return;
+      const sel = state.selectedHub;
+
+      if (vilniusLine) vilniusLine.setStyle({ opacity: state.showVilnius ? 0.72 : 0 });
+      if (warsawCarLine) warsawCarLine.setStyle({ opacity: state.showWarsawCar ? 0.72 : 0 });
+
+      Object.entries(hubLayers).forEach(([k, obj]) => {
+        const active = !sel || sel === k;
+        obj.mainLine.setStyle({
+          weight: sel === k ? 6 : (sel ? 2 : 3.5),
+          opacity: active ? 0.9 : 0.14
+        });
+        obj.lmLine.setStyle({
+          weight: sel === k ? 5.5 : (sel ? 2 : 3.5),
+          opacity: active ? 0.95 : 0.15
+        });
+        obj.marker.setStyle({
+          radius: sel === k ? 10 : 7,
+          fillOpacity: active ? 1 : 0.3,
+          opacity: active ? 1 : 0.35
+        });
+        if (sel === k) {
+          obj.mainLine.bringToFront();
+          obj.lmLine.bringToFront();
+          obj.marker.bringToFront();
         }
       });
+    }
 
-      if (shouldZoom && sel && layerMap[sel]) {
-        const grp = [layerMap[sel].mainLine];
-        if (layerMap[sel].lmLine) grp.push(layerMap[sel].lmLine);
-        const bounds = L.featureGroup(grp).getBounds();
-        map.fitBounds(bounds, { padding: [36, 36] });
-        if (layerMap[sel].stopMarker) layerMap[sel].stopMarker.openPopup();
+    function pickHub(key, scrollToMap) {
+      state.selectedHub = key;
+      updateMapStyles();
+      renderHubCards();
+      renderDetailPanel();
+      renderTimeline();
+      renderRows('tbody-out', OUTBOUND);
+      renderRows('tbody-back', RETURN);
+      if (scrollToMap) {
+        document.getElementById('sec-map').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
 
-    function renderRouteCards() {
-      const box = document.getElementById('route-cards');
-      box.innerHTML = MAP_ROUTES.map(r => `
-        <div class="route-card ${state.selectedRoute === r.key ? 'selected' : ''}" data-rkey="${r.key}">
-          <div class="rc-top">
-            <div class="rc-title">
-              <span class="rc-swatch" style="background:${r.color}"></span>
-              <span>${r.name}</span>
+    function renderHubCards() {
+      const grid = document.getElementById('hub-grid');
+      grid.innerHTML = HUBS.map(h => `
+        <div class="hub-card ${state.selectedHub === h.key ? 'selected' : ''}" data-hkey="${h.key}">
+          <div>
+            <span class="hub-verdict ${h.verdictClass}">${h.verdict}</span>
+            <div class="hub-name">
+              <span class="hub-dot" style="background:${h.color}"></span>
+              <span>${h.name}</span>
+            </div>
+            <div class="hub-best-trip">
+              ${h.bestTrip}
+              <span>${h.bestSub}</span>
             </div>
           </div>
-          <div class="rc-meta">${r.summary}</div>
-          <div class="rc-stats">
-            <span class="rc-pill">${r.mainInfo}</span>
-            <span class="rc-pill" style="background:#fef2f2;color:#b91c1c;">До дома: ${r.lmInfo}</span>
+
+          <div class="pickup-box">
+            <div class="pickup-row"><span class="k">🟣 С трассы Вильнюс:</span><span class="v ${h.fromVilniusCls}">${h.fromVilnius}</span></div>
+            <div class="pickup-row"><span class="k">🟠 С трассы Варшава:</span><span class="v ${h.fromWarsawCls}">${h.fromWarsaw}</span></div>
+            <div class="pickup-row"><span class="k">🏠 Из дома туда-обр:</span><span class="v ${h.roundTripCls}">${h.roundTripHome}</span></div>
+            <div class="pickup-row"><span class="k">🚕 Местное такси:</span><span class="v">${h.taxi}</span></div>
           </div>
-          <div class="rc-links">
-            <a class="mini-link" href="${r.buy}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${r.buyLabel} →</a>
-            <a class="mini-link gmaps" href="${r.gmaps}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps ↗</a>
+
+          <div class="hub-actions">
+            <a class="btn-sm btn-dark" href="${h.buyUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${h.buyLabel}</a>
+            <a class="btn-sm btn-ghost" href="${h.gmaps}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Maps ↗</a>
           </div>
         </div>
       `).join('');
 
-      box.querySelectorAll('.route-card').forEach(el => {
-        el.addEventListener('click', () => {
-          const k = el.dataset.rkey;
-          if (state.selectedRoute === k) {
-            state.selectedRoute = null;
-            updateMapStyles(false);
-            fitAll();
-          } else {
-            state.selectedRoute = k;
-            updateMapStyles(true);
-          }
-          renderRouteCards();
-          renderRows('tbody-out', OUTBOUND);
-          renderRows('tbody-back', RETURN);
-        });
+      grid.querySelectorAll('.hub-card').forEach(el => {
+        el.addEventListener('click', () => pickHub(el.dataset.hkey, false));
       });
     }
 
-    // --- TABLES & TIMELINE ---
+    function renderDetailPanel() {
+      const panel = document.getElementById('detail-panel');
+      const h = HUBS.find(x => x.key === state.selectedHub) || HUBS[0];
+      const lm = GEO.routes[h.lmKey];
+      panel.innerHTML = `
+        <div>
+          <span class="dp-badge" style="background:${h.color}18;color:${h.color};">${h.verdict}</span>
+          <h3 class="dp-title">${h.stopLabel}</h3>
+          <p class="dp-desc">${h.bestTrip}<br>${h.bestSub}</p>
+        </div>
+
+        <div class="dp-metrics">
+          <div class="dp-metric">
+            <div class="ml">До дома (в 1 сторону)</div>
+            <div class="mv" style="color:#e11d48;">${lm.km} км · ~${lm.min} мин</div>
+          </div>
+          <div class="dp-metric">
+            <div class="ml">Из дома туда-обратно</div>
+            <div class="mv">${h.roundTripHome}</div>
+          </div>
+          <div class="dp-metric">
+            <div class="ml">🟣 Крюк из Вильнюса</div>
+            <div class="mv ${h.fromVilniusCls}">${h.fromVilnius}</div>
+          </div>
+          <div class="dp-metric">
+            <div class="ml">🟠 Крюк из Варшавы</div>
+            <div class="mv ${h.fromWarsawCls}">${h.fromWarsaw}</div>
+          </div>
+        </div>
+
+        <div class="dp-prose">${h.advice}</div>
+
+        <div class="dp-btns">
+          <button class="copy-btn" id="copy-chat-btn">📋 Скопировать сообщение для чата</button>
+          <div style="display:flex;gap:7px;">
+            <a class="btn-sm btn-dark" href="${h.buyUrl}" target="_blank" rel="noopener noreferrer">${h.buyLabel} →</a>
+            <a class="btn-sm btn-ghost" href="${h.gmaps}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('copy-chat-btn').addEventListener('click', async e => {
+        const btn = e.currentTarget;
+        try {
+          await navigator.clipboard.writeText(h.chatMsg);
+          btn.textContent = '✅ Скопировано! Вставляй в Telegram';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = '📋 Скопировать сообщение для чата';
+            btn.classList.remove('copied');
+          }, 2400);
+        } catch {
+          prompt('Скопируй текст для чата:', h.chatMsg);
+        }
+      });
+    }
+
     function filterItems(list) {
       return list.filter(item => {
         if (state.type !== 'all' && item.type !== state.type) return false;
         if (state.hideUnavail && !item.available) return false;
         return true;
+      });
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-out');
+      const items = filterItems(OUTBOUND);
+      const minH = 6 * 60, maxH = 22 * 60, span = maxH - minH;
+      const pct = m => Math.max(0, Math.min(100, ((m - minH) / span) * 100));
+      const checkinPct = pct(17 * 60);
+      const hours = [6, 8, 10, 12, 14, 16, 18, 20, 22];
+
+      let html = `
+        <div class="tl-axis">
+          <div style="font-size:11px;font-weight:750;color:var(--muted);padding-top:4px;">РЕЙС 31 ДЕКАБРЯ</div>
+          <div class="tl-hours">
+            ${hours.map(h => `<span class="tl-hour" style="left:${pct(h * 60)}%">${String(h).padStart(2, '0')}:00</span>`).join('')}
+            <div class="tl-checkin-badge" style="left:${checkinPct}%">17:00 Заезд</div>
+          </div>
+        </div>
+      `;
+
+      html += items.map(item => {
+        const left = pct(item.startMin);
+        const width = Math.max(3, pct(item.endMin) - left);
+        const lmLeft = pct(item.endMin);
+        const lmWidth = item.lastMileMin > 0 ? Math.max(1.4, pct(item.endMin + item.lastMileMin) - lmLeft) : 0;
+        const barClass = !item.available ? 'disabled' : item.type;
+        const activeCls = state.selectedHub === item.routeKey ? 'active-row' : '';
+        return `
+          <div class="tl-row ${activeCls}" data-rkey="${item.routeKey}">
+            <div class="tl-label"><span>${icons[item.type]}</span><span>${item.tlLabel}</span></div>
+            <div class="tl-track">
+              <div class="tl-checkin-line" style="left:${checkinPct}%"></div>
+              <div class="tl-bar ${barClass}" style="left:${left}%;width:${width}%;" title="${item.dep} → ${item.arr}">
+                <span>${item.dep}</span><span>${item.arr}</span>
+              </div>
+              ${lmWidth > 0 ? `<div class="tl-lastmile" style="left:${lmLeft}%;width:${lmWidth}%;" title="Забор: ${item.lastMile}"></div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+      container.querySelectorAll('.tl-row').forEach(r => {
+        r.addEventListener('click', () => {
+          if (HUBS.some(h => h.key === r.dataset.rkey)) pickHub(r.dataset.rkey, true);
+        });
       });
     }
 
@@ -1428,33 +1526,21 @@
       tbody.innerHTML = items.map(item => {
         const cls = [
           !item.available ? 'row-disabled' : (item.highlight ? 'row-highlight' : ''),
-          state.selectedRoute === item.routeKey ? 'row-selected' : ''
+          state.selectedHub === item.routeKey ? 'row-selected' : ''
         ].filter(Boolean).join(' ');
         return `
           <tr class="${cls}" data-rkey="${item.routeKey}">
-            <td>
-              <span class="type-badge ${item.type}">${icons[item.type]} ${item.typeLabel}</span>
-              <span class="carrier">${item.carrier}</span>
-            </td>
-            <td>
-              <div class="time-main">${item.dep} → ${item.arr}</div>
-              <div class="time-sub">${item.depSub}</div>
-            </td>
-            <td style="white-space:nowrap;font-weight:650;">${item.duration}</td>
-            <td>
-              <div class="route-place">${item.to}</div>
-              <div class="route-station">из: ${item.from}</div>
-            </td>
+            <td><span class="type-badge ${item.type}">${icons[item.type]} ${item.typeLabel}</span><span class="carrier">${item.carrier}</span></td>
+            <td><div class="time-main">${item.dep} → ${item.arr}</div><div class="time-sub">${item.depSub}</div></td>
+            <td style="white-space:nowrap;font-weight:700;">${item.duration}</td>
+            <td><div class="route-place">${item.to}</div><div class="route-station">из: ${item.from}</div></td>
             <td>${item.lastMile}</td>
             <td><div class="price">${item.price}</div></td>
-            <td>
-              <span class="status-pill ${item.statusKind}">${item.statusText}</span>
-              ${item.badge ? `<div><span class="star-note">${item.badge}</span></div>` : ''}
-            </td>
+            <td><span class="status-pill ${item.statusKind}">${item.statusText}</span>${item.badge ? `<div><span class="star-note">${item.badge}</span></div>` : ''}</td>
             <td>
               <div class="actions-col">
                 <a class="buy-link ${!item.available ? 'secondary' : ''}" href="${item.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${item.btnText}</a>
-                <a class="buy-link map-btn" href="${item.gmaps}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Карта ↗</a>
+                <a class="buy-link map-btn" href="${item.gmaps}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Maps ↗</a>
               </div>
             </td>
           </tr>
@@ -1463,75 +1549,7 @@
 
       tbody.querySelectorAll('tr[data-rkey]').forEach(tr => {
         tr.addEventListener('click', () => {
-          state.selectedRoute = tr.dataset.rkey;
-          updateMapStyles(true);
-          renderRouteCards();
-          renderRows('tbody-out', OUTBOUND);
-          renderRows('tbody-back', RETURN);
-          document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        });
-      });
-    }
-
-    function renderTimeline() {
-      const container = document.getElementById('timeline-out');
-      const items = filterItems(OUTBOUND);
-      const minH = 6 * 60;
-      const maxH = 22 * 60;
-      const span = maxH - minH;
-      const pct = m => Math.max(0, Math.min(100, ((m - minH) / span) * 100));
-      const checkinPct = pct(17 * 60);
-      const hours = [6, 8, 10, 12, 14, 16, 18, 20, 22];
-
-      let html = `
-        <div class="tl-axis">
-          <div style="font-size:11px;font-weight:700;color:var(--muted);padding-top:4px;">ВАРИАНТ (31.12)</div>
-          <div class="tl-hours">
-            ${hours.map(h => `<span class="tl-hour" style="left:${pct(h * 60)}%">${String(h).padStart(2, '0')}:00</span>`).join('')}
-            <div class="tl-checkin-badge" style="left:${checkinPct}%">17:00 Заезд</div>
-          </div>
-        </div>
-      `;
-
-      if (!items.length) {
-        html += `<div style="padding:16px;text-align:center;color:var(--muted);font-size:13px;">Нет вариантов для выбранного фильтра.</div>`;
-        container.innerHTML = html;
-        return;
-      }
-
-      html += items.map(item => {
-        const left = pct(item.startMin);
-        const width = Math.max(3, pct(item.endMin) - left);
-        const lmLeft = pct(item.endMin);
-        const lmWidth = item.lastMileMin > 0 ? Math.max(1.4, pct(item.endMin + item.lastMileMin) - lmLeft) : 0;
-        const barClass = !item.available ? 'disabled' : item.type;
-        return `
-          <div class="tl-row" data-rkey="${item.routeKey}">
-            <div class="tl-label">
-              <span>${icons[item.type]}</span>
-              <span>${item.tlLabel}</span>
-            </div>
-            <div class="tl-track">
-              <div class="tl-checkin-line" style="left:${checkinPct}%"></div>
-              <div class="tl-bar ${barClass}" style="left:${left}%;width:${width}%;" title="${item.dep} → ${item.arr} (${item.carrier})">
-                <span>${item.dep}</span>
-                <span>${item.arr}</span>
-              </div>
-              ${lmWidth > 0 ? `<div class="tl-lastmile" style="left:${lmLeft}%;width:${lmWidth}%;" title="До дома: ${item.lastMile}"></div>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = html;
-      container.querySelectorAll('.tl-row').forEach(row => {
-        row.addEventListener('click', () => {
-          state.selectedRoute = row.dataset.rkey;
-          updateMapStyles(true);
-          renderRouteCards();
-          renderRows('tbody-out', OUTBOUND);
-          renderRows('tbody-back', RETURN);
-          document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (HUBS.some(h => h.key === tr.dataset.rkey)) pickHub(tr.dataset.rkey, true);
         });
       });
     }
@@ -1539,38 +1557,42 @@
     function updateView() {
       const showOut = state.dir === 'all' || state.dir === 'out';
       const showBack = state.dir === 'all' || state.dir === 'back';
-
       document.getElementById('sec-timeline').classList.toggle('hidden', !showOut);
       document.getElementById('sec-out').classList.toggle('hidden', !showOut);
       document.getElementById('sec-back').classList.toggle('hidden', !showBack);
-
       renderTimeline();
       renderRows('tbody-out', OUTBOUND);
       renderRows('tbody-back', RETURN);
     }
 
-    // Bind map zoom buttons
     document.querySelectorAll('#map-zoom-btns .chip').forEach(btn => {
       btn.addEventListener('click', () => {
         const mode = btn.dataset.zoom;
         document.querySelectorAll('#map-zoom-btns .chip').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        if (mode === 'all') {
-          fitAll();
-        } else if (mode === 'mazury') {
-          fitMazury();
-        } else if (mode === 'reset') {
-          state.selectedRoute = null;
-          updateMapStyles(false);
-          fitAll();
-          renderRouteCards();
+        if (mode === 'mazury') fitMazury();
+        else if (mode === 'all') fitAll();
+        else if (mode === 'reset') {
+          state.selectedHub = null;
+          updateMapStyles();
+          renderHubCards();
+          renderTimeline();
           renderRows('tbody-out', OUTBOUND);
           renderRows('tbody-back', RETURN);
+          fitMazury();
         }
       });
     });
 
-    // Bind filters
+    document.getElementById('show-vilnius').addEventListener('change', e => {
+      state.showVilnius = e.target.checked;
+      updateMapStyles();
+    });
+    document.getElementById('show-warsaw-car').addEventListener('change', e => {
+      state.showWarsawCar = e.target.checked;
+      updateMapStyles();
+    });
+
     document.querySelectorAll('#dir-filters .chip').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#dir-filters .chip').forEach(b => b.classList.remove('active'));
@@ -1595,7 +1617,8 @@
     });
 
     initMap();
-    renderRouteCards();
+    renderHubCards();
+    renderDetailPanel();
     updateView();
   </script>
 </body>
